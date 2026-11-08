@@ -1,0 +1,55 @@
+# 16-case end-to-end smoke run: tiny budgets, proves the whole chain produces finite artifacts. Not a research result.
+schema_version: rss_hpe_v1
+master_seed: 42
+run: {name: smoke, output_root: outputs/hpe, workers: 4, device: cpu}
+geometry: {quaternion_order: wxyz, euler_order: extrinsic_xyz, units: radians, unmixing_relation: v_s_equals_A_v_r, dtype_reference: float64}
+dataset:
+  n_parent_cases: 16
+  split_fractions: [0.70, 0.15, 0.15]
+  sampling_hz: [50, 100, 200]
+  duration_sec: [6.0, 12.0]
+  pitch_abs_max_rad: 1.25
+  frame_sampling: haar_so3
+  source_label_protocol: axis_specific_prior
+  include_correlated_cases: true
+  include_true_source_offsets: true
+  whiten_main_sources: false
+  bias_protocols: [none, known_rest, unanchored_stress]
+  corruption_model: left_tangent_orientation
+  extra_ood_suite: false
+  replication_cases: 0
+  ood_cases: 0
+features: {fourier: true, chebyshev_degree: 15, wavelet: db4, wavelet_boundary: symmetric, covariance: true, edmd: false, raw_cnn: false, fit_global_statistics_on: train_only}
+ssa: {implementations: [legacy, quaternion_mssa], max_window_samples: 512, window_seconds: [0.1, 0.25, 0.5, 1.0, 2.0], window_fractions: [0.05, 0.1, 0.2], rank_candidates: [1, 2, 4, 6, 8, 12, 16, 32]}
+policy:
+  initial_mode: categorical_portfolio
+  encoder_hidden: [64, 64]
+  embedding_dim: 32
+  optimizer_menu: [pso, de]
+  recipe_menu: [legacy_corr, lagged_corr, ng_corr, psd_prior, hsic, joint_prior, joint_prior_smooth]
+  continuous_loss_weights: false
+  portfolio: default
+source_prior: {enabled: true, full_innovation_covariance: true, order: 4, hidden: 32, max_epochs: 3, patience: 2}
+training:
+  algorithm: contextual_bandit_ppo
+  gamma: 0.0
+  rollout_size: 16
+  minibatch_size: 8
+  update_epochs: 2
+  learning_rate: 0.0003
+  clip_ratio: 0.2
+  value_coefficient: 0.5
+  entropy_coefficient: 0.01
+  gradient_norm_cap: 1.0
+  max_updates: 2
+  validation_every: 1
+  checkpoint_every: 1
+  validation_cases: 8
+  supported_training_track: independent_or_valid_prior
+  pilot_unique_training_groups: 8
+  pilot_configurations: 16
+  pilot_solver_seeds: 1
+  warm_start_epochs: 5
+budget: {work_units_per_case: 320, count_all_restarts: true, count_preprocessing_separately: true, max_seconds_per_run: 60, max_objective_calls: 50000}
+reward: {source_scale_floor_rad: 0.05, frame_weight: 0.1, clean_observer_weight: 0.1, logarithm_floor: 0.000001, cost_weight: 0.0, invalid_reward: -6.0}
+evaluation: {physical_labels_required: true, frame_equivalence_metric: optional_declared_24_group, no_target_affine_alignment: true, outer_training_seeds: [42], validation_solver_seeds: [101], final_test_locked: true, bootstrap_resamples: 200}

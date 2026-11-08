@@ -1,0 +1,57 @@
+# Full run: same schema as the pilot; scale max_updates / seeds / archive size to the measured resource estimates.
+schema_version: rss_hpe_v1
+master_seed: 42
+run: {name: main, output_root: outputs/hpe, workers: 0, device: cpu}
+geometry: {quaternion_order: wxyz, euler_order: extrinsic_xyz, units: radians, unmixing_relation: v_s_equals_A_v_r, dtype_reference: float64}
+dataset:
+  n_parent_cases: 10000
+  variants_per_parent: 1
+  split_fractions: [0.70, 0.15, 0.15]
+  sampling_hz: [50, 100, 200]
+  duration_sec: [6.0, 20.0]
+  pitch_abs_max_rad: 1.25
+  frame_sampling: haar_so3
+  source_label_protocol: axis_specific_prior
+  include_correlated_cases: true
+  include_true_source_offsets: true
+  whiten_main_sources: false
+  bias_protocols: [none, known_rest, unanchored_stress]
+  corruption_model: left_tangent_orientation
+  extra_ood_suite: true
+  replication_cases: 200
+  ood_cases: 1000
+features: {fourier: true, chebyshev_degree: 15, wavelet: db4, wavelet_boundary: symmetric, covariance: true, edmd: false, edmd_dictionary: linear_delay, raw_cnn: false, fit_global_statistics_on: train_only}
+ssa: {implementations: [legacy, quaternion_mssa], max_window_samples: 512, window_seconds: [0.1, 0.25, 0.5, 1.0, 2.0], window_fractions: [0.05, 0.1, 0.2], rank_candidates: [1, 2, 4, 6, 8, 12, 16, 32]}
+policy:
+  initial_mode: categorical_portfolio
+  encoder_hidden: [256, 128]
+  embedding_dim: 128
+  hybrid_latent_action: unsquashed_gaussian
+  optimizer_menu: [pso, de, adam, lbfgs]
+  recipe_menu: [legacy_corr, lagged_corr, ng_corr, psd_prior, hsic, joint_prior, joint_prior_smooth]
+  continuous_loss_weights: false
+  portfolio: extended  # the 16 pilot configurations + 7 psd_prior variants (see portfolio.extended_portfolio)
+source_prior: {enabled: true, full_innovation_covariance: true, order: 8, hidden: 128, max_epochs: 200, patience: 15}  # 40 epochs was not converged (val NLL still falling at the last epoch)
+training:
+  algorithm: contextual_bandit_ppo
+  gamma: 0.0
+  rollout_size: 256
+  minibatch_size: 64
+  update_epochs: 4
+  learning_rate: 0.0003
+  clip_ratio: 0.2
+  value_coefficient: 0.5
+  entropy_coefficient: 0.01
+  gradient_norm_cap: 1.0
+  max_updates: 40
+  validation_every: 5
+  checkpoint_every: 5
+  validation_cases: 256
+  supported_training_track: independent_or_valid_prior
+  pilot_unique_training_groups: 256
+  pilot_configurations: 16
+  pilot_solver_seeds: 2
+  max_rss_calls_initial: 10000
+budget: {work_units_per_case: 4000, count_all_restarts: true, count_preprocessing_separately: true, max_seconds_per_run: 120, max_objective_calls: 200000}
+reward: {source_scale_floor_rad: 0.05, frame_weight: 0.1, clean_observer_weight: 0.1, logarithm_floor: 0.000001, cost_weight: 0.0, invalid_reward: -6.0}
+evaluation: {physical_labels_required: true, frame_equivalence_metric: optional_declared_24_group, no_target_affine_alignment: true, outer_training_seeds: [42, 43, 44], validation_solver_seeds: [101, 102, 103], final_test_locked: true, bootstrap_resamples: 2000}
