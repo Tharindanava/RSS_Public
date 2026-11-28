@@ -1,0 +1,14 @@
+{
+  "time": "2026-11-24T16:27:43",
+  "note": "rangecheck.py: fixed segfault (model reference); joint-angle outputs, config and inputs unchanged",
+  "hashes": {
+    "final_config_sha256": "20c50831c7190ada35e180e41dd7e36862f929a2680ddf72d5ede100d0bdcbac",
+    "final_code_sha256": "f226c4bc2702984c79398c1e3299581dd7ae97ecbab6c853f91c2979f16b24d9",
+    "joint_angle_outputs_sha256": "cbd5a56ad8083046e187a18b76de5d93c4ce8bf30255369b6a878916872b9a24",
+    "rss_k_source_sha256": "f6e23eb0944394478a3c55dd6e687cef71d6e0007c55bc9509c01da6964d188b",
+    "joint_tables_sha256": "567f46baa1e888fe67303bf05d8a19a54dde0aa3875c1ccbcb663cfd48bbfa91",
+    "original_split_sha256": "df6cc1e6015912d14cc565c240ab5d8b91642a03f896fb1807b0ffa516fad299",
+    "original_events_sha256": "7c0835b66168da93abde3501ab8ec2c147f6f4ed620dced85d825f3801fc8a8b",
+    "reference_template_sha256": "7df8bda6525623f6831255f2ba9caa43ea36041b0170ef4e1d42233019622e21"
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "experiment": "rss_gait_validation_final",
+  "created": "2026-11-24",
+  "inherits": "../rss_gait_validation/configs/frozen_config.json (data, SSA, RSS fits, events, split, template, metrics)",
+  "conditions": {
+    "IK_RAW": {"label": "OpenSense IK, no filter, no misalignment fix", "short": "IK raw",
+               "solver": "opensense", "orientation": "q_p1 (gyro integration, no SSA)", "mounting": "NOM",
+               "heading": "H0", "reuse_original_branch": "P1"},
+    "IK_SSA": {"label": "OpenSense IK, SSA filter, no misalignment fix", "short": "IK SSA",
+               "solver": "opensense", "orientation": "q_ssa (orientation-domain SSA)", "mounting": "NOM",
+               "heading": "H0", "reuse_original_branch": "P2"},
+    "IK_SSA_RSS": {"label": "OpenSense IK, SSA filter + RSS misalignment fix", "short": "IK SSA+RSS",
+                   "solver": "opensense", "orientation": "q_ssa", "mounting": "RSS_K", "heading": "H0"},
+    "DIRECT_SSA_RSS": {"label": "No IK: relative rotation of RSS-assigned segment frames", "short": "Direct SSA+RSS",
+                       "solver": "direct", "orientation": "q_ssa", "mounting": "RSS_K", "heading": "H0"}
+  },
+  "order": ["IK_RAW", "IK_SSA", "IK_SSA_RSS", "DIRECT_SSA_RSS"],
+  "mounting_definitions": {
+    "NOM": "C_nom: nominal sensor-to-segment rotation from the placement drawing (original rgv.register.c_nom)",
+    "RSS_K": "Klein-consistent RSS correction C = K A C_nom: lowest-loss RSS restart whose nearest Klein sign-flip K keeps the correction within 90 deg of nominal; only the 4 Klein flips leave the RSS loss unchanged (revision Step 2). Applied to every segment incl. pelvis. Source: rss_gait_validation_revision/diagnostics/restart_reanalysis.csv column C_klein_rssK"
+  },
+  "heading": "H0 mount-consistent zero heading: C_ref = C_model, every segment has zero twist about vertical at t0 (same pose assumption as the nominal P2 baseline)",
+  "direct": {
+    "body_estimate": "R_GB = R_GS C^T per sensor; equal-weight quaternion mean over the sensors on one body (same per-body weights as IK)",
+    "joint_definitions": "generic Rajagopal2015 model joints: hip = pelvis->femur CustomJoint (flexion, adduction, rotation; body-fixed sequence, axes probed from the model); knee = femur->tibia walker_knee (knee_angle with its spline-coupled rotations); ankle = tibia->talus PinJoint (calcn welded to talus)",
+    "projection": "hip: exact 3-axis decomposition; knee/ankle: angle on the model's 1-DOF joint path closest (geodesic) to the measured relative rotation, grid 0.05 deg + parabolic refinement",
+    "grid_deg": {"knee": [-90, 200], "ankle": [-120, 120]},
+    "clamps": "none (OpenSense IK keeps the model coordinate clamps)"
+  },
+  "ik": {"accuracy": 1e-5},
+  "contrasts": [
+    ["IK_SSA", "IK_RAW", "effect of the SSA filter (nominal mounting)"],
+    ["IK_SSA_RSS", "IK_SSA", "effect of the RSS misalignment fix (with filter)"],
+    ["DIRECT_SSA_RSS", "IK_SSA_RSS", "direct relative rotation vs OpenSense IK (same inputs)"],
+    ["IK_SSA_RSS", "IK_RAW", "filter + RSS fix vs neither"]
+  ],
+  "analysis_set": "cycle-coordinates valid in all four conditions (identical samples)",
+  "practical_improvement_threshold_delta_r": 0.05
+}

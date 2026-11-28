@@ -1,0 +1,15 @@
+{
+  "time": "2026-11-24T19:00:26",
+  "note": "code: json-safe return values",
+  "hashes": {
+    "config_sha256": "11a1b2081aa5912440e71a33a76fad705ebb6a383f765c8e13e61f1927b1bdfd",
+    "code_sha256": "ecfa8b1489bafeaadf9e5542f70545d822cff5f90485fadd84d29217192156c9",
+    "joint_angle_outputs_sha256": "17e49a4811fb2c7c43b686b9af9741e0cb6975333135ca1e7f0cdca1a4b41b30",
+    "rss_manifest_sha256": "83ab3db578840804617f9591e4ac6f68ac130945cd25b75c95248e9373e9f18e",
+    "signs_sha256": "f497a44442ad198b8f21b5c41f6e22d6db13b5ec9c3e727292346d26c78a8b77",
+    "offsets_sha256": "38b56a2cc11a7b49edde0abcc4408a86a0e69591812bb1551a1ce47acf40fbf4",
+    "original_split_sha256": "df6cc1e6015912d14cc565c240ab5d8b91642a03f896fb1807b0ffa516fad299",
+    "original_events_sha256": "7c0835b66168da93abde3501ab8ec2c147f6f4ed620dced85d825f3801fc8a8b",
+    "reference_template_sha256": "7df8bda6525623f6831255f2ba9caa43ea36041b0170ef4e1d42233019622e21"
+  }
+}

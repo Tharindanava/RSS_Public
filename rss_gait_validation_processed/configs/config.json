@@ -1,0 +1,63 @@
+{
+  "experiment": "rss_gait_validation_processed",
+  "created": "2026-11-24",
+  "inherits": "../rss_gait_validation/configs/frozen_config.json (split, gait events, WBDS template, cycle metrics, aggregation)",
+  "rss_data": {
+    "root": "Sample_Data/Inhouse_Gait_Dataset_Processed",
+    "file": "limb_angle_mode.csv (3 RSS source angles per IMU, radians, flip-corrected; one IMU per limb)",
+    "provenance": "RMD outputs/rss/Gait_and_Posture_NewDataSet_SGD_SO3_500Epochs_FlipCorrected (gyro cumsum -> per-axis SSA -> RSS SGD SO(3) 500 epochs -> mode-sign synchronisation to a within-dataset template)",
+    "body_sources": {
+      "pelvis": "pelvis_to_lower_spine",
+      "femur_l": "left_hip_to_knee", "tibia_l": "left_knee_to_ankle", "calcn_l": "left_ankle_to_foot",
+      "femur_r": "right_hip_to_knee", "tibia_r": "right_knee_to_ankle", "calcn_r": "right_ankle_to_foot"
+    }
+  },
+  "assignment": {
+    "rule": "amplitude: rank the 3 modes of each segment by the median per-cycle robust amplitude (P95-P5) over the bout's accepted gait cycles; rank k goes to the k-th anatomical axis of the segment's expected gait amplitude order",
+    "axis_order_by_amplitude": {
+      "pelvis": ["Y", "X", "Z"],
+      "femur": ["Z", "X", "Y"],
+      "tibia": ["Z", "X", "Y"],
+      "calcn": ["Z", "X", "Y"]
+    },
+    "axis_order_rationale": "OpenSim body axes X anterior, Y superior, Z right. Limb segments: sagittal rotation about Z dominates, frontal (X) exceeds axial (Y) (WBDS template ROM hip adduction 12.5 deg > hip rotation 8 deg). Pelvis: rotation (Y) > obliquity (X) > tilt (Z) in level walking.",
+    "composition": "R_B(t) = R_{a3}(theta_3) R_{a2}(theta_2) R_{a1}(theta_1), the RSS composition order qS3 x qS2 x qS1 of the RMD model, with the mode axes replaced by the assigned body axes"
+  },
+  "sign_fix": {
+    "method": "per bout, segment-level signs sigma for pelvis X/Y/Z and per side femur X/Y/Z, tibia Z, calcn Z chosen by exhaustive search (2^13) to maximise the summed correlation between the bout's cycle-mean planar joint angles (see direct.model) and the WBDS template; tibia X/Y and calcn X/Y signs (no scored coordinate depends on them) set so that they correlate positively with the sign-fixed proximal segment's same axis over the bout",
+    "used_by": ["IK_SSA_RSS", "DIRECT_SSA_RSS"]
+  },
+  "offset_fix": {
+    "method": "per bout and coordinate: c = mean(template) - mean(bout cycle-mean of the sign-fixed direct angle)",
+    "used_by": ["DIRECT_SSA_RSS"]
+  },
+  "direct": {
+    "model": "planar differences of the assigned, sign-fixed mode angles: hip flexion = femur Z - pelvis Z; hip adduction = s(femur X - pelvis X); hip rotation = s(femur Y - pelvis Y) with s = +1 right, -1 left (OpenSim left-hip sign convention); knee angle = femur Z - tibia Z; ankle angle = calcn Z - tibia Z; plus offset c",
+    "clamps": "none"
+  },
+  "ik": {
+    "accuracy": 1e-5,
+    "base_pose": "identity: each segment frame = model default (upright) pose rotated by R_B(t); the RSS modes are zero-mean, so the mean segment pose is the upright pose",
+    "mounting": "identity (orientation file = segment orientation; one virtual IMU per body, weight 1)",
+    "sensor_to_opensim_rotations": [0, 0, 0]
+  },
+  "conditions": {
+    "IK_RAW": {"label": "OpenSense IK, no filter, no misalignment fix", "short": "IK raw",
+               "solver": "opensense", "orientation": "q_p1 (gyro integration, no SSA)", "mounting": "NOM", "reuse_original_branch": "P1"},
+    "IK_SSA": {"label": "OpenSense IK, SSA filter, no misalignment fix", "short": "IK SSA",
+               "solver": "opensense", "orientation": "q_ssa (orientation-domain SSA)", "mounting": "NOM", "reuse_original_branch": "P2"},
+    "IK_SSA_RSS": {"label": "OpenSense IK on the processed RSS modes (amplitude-assigned to anatomical axes, sign-fixed)", "short": "IK SSA+RSS",
+                   "solver": "opensense", "orientation": "processed RSS modes", "mounting": "RSS modes -> anatomical axes"},
+    "DIRECT_SSA_RSS": {"label": "No IK: processed RSS modes used directly (sign- and offset-fixed against GT)", "short": "Direct SSA+RSS",
+                       "solver": "direct", "orientation": "processed RSS modes", "mounting": "RSS modes -> anatomical axes"}
+  },
+  "order": ["IK_RAW", "IK_SSA", "IK_SSA_RSS", "DIRECT_SSA_RSS"],
+  "contrasts": [
+    ["IK_SSA", "IK_RAW", "effect of the SSA filter (nominal mounting)"],
+    ["IK_SSA_RSS", "IK_SSA", "processed RSS modes vs nominal-mounting SSA (both through IK)"],
+    ["DIRECT_SSA_RSS", "IK_SSA_RSS", "direct mode angles vs OpenSense IK (same signs)"],
+    ["IK_SSA_RSS", "IK_RAW", "processed RSS modes vs neither filter nor fix"]
+  ],
+  "analysis_set": "evaluation bouts that have a processed RSS file; cycle-coordinates valid in all four conditions (identical samples)",
+  "practical_improvement_threshold_delta_r": 0.05
+}

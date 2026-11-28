@@ -1,0 +1,59 @@
+{
+  "revision": "RSS gait validation - hip/ankle frame-allocation revision (2026-11-24)",
+  "inherits": "rss_gait_validation/configs/frozen_config.json (data, scope, splits, events, SSA, RSS settings, IK settings, evaluation definitions are reused unchanged)",
+  "ik": {"accuracy": 1e-06, "model": "generic Rajagopal2015 (same file as original)", "clamps": "kept (as original)"},
+  "functional": {
+    "lowpass_hz": 5.0,
+    "lowpass_reason": "duplicate IMUs on one segment are not rigid above ~5 Hz (diagnostics/duplicates.json)",
+    "hinge_method": "Seel et al. 2012 |w_p x j_p| = |w_c x j_c|, Levenberg-Marquardt, nominal + 8 random starts, samples with |w| > 20 dps, every 2nd sample",
+    "knee_axis_average_over_deg": [0, 60],
+    "twist_about_axis": "kept at nominal (minimal rotation): no independent information",
+    "calcn_extra_constraint": "flat-foot quiet stance (|w| < 30 dps, ||a|-g| < 1.5 m/s^2): calcn +Y vertical (level walking)",
+    "pelvis": "C_nom in every revised branch"
+  },
+  "heading_conventions": {
+    "H0": "mount-consistent zero heading: C_ref = C_model (same pose assumption as P2 baseline)",
+    "H1": "inherited: C_ref = C_nom (as original P3)"
+  },
+  "branches": {
+    "P3pn":   {"heading": "H1", "mounting": {"default": "AMP", "pelvis": "NOM"}, "label": "P3 with pelvis held at C_nom"},
+    "P3hpn":  {"heading": "H0", "mounting": {"default": "AMP", "pelvis": "NOM"}, "label": "P3h with pelvis held at C_nom"},
+    "NOMRpn": {"heading": "H0", "mounting": {"default": "NOMR", "pelvis": "NOM"}, "label": "RSS nominal-geometry assignment, pelvis C_nom"},
+    "FAP":    {"heading": "H0", "mounting": {"default": "FA_PCA", "pelvis": "NOM"}, "label": "gyro-PCA functional axis (no RSS)"},
+    "FAH":    {"heading": "H0", "mounting": {"default": "FA_HINGE", "pelvis": "NOM"}, "label": "parent-child hinge functional axis (no RSS)"},
+    "FAHG":   {"heading": "H0", "mounting": {"default": "FA_HINGE_G", "pelvis": "NOM"}, "label": "hinge axes + flat-foot gravity for calcn (no RSS)"},
+    "RFA":    {"heading": "H0", "mounting": {"default": "RSS_FA", "pelvis": "NOM"}, "label": "RSS source axis nearest the model joint axis, minimal rotation"},
+    "RFAA":   {"heading": "H0", "mounting": {"default": "RSS_FA_AMP", "pelvis": "NOM"}, "label": "RSS dominant-amplitude source axis, minimal rotation"},
+    "F_AMP":  {"heading": "H0", "mounting": {"default": "NOM", "calcn": "AMP"}, "label": "nominal except calcn = original RSS amplitude C_hat"},
+    "F_G":    {"heading": "H0", "mounting": {"default": "NOM", "calcn": "FOOT_G"}, "label": "nominal except calcn = flat-foot gravity only"},
+    "F_HG":   {"heading": "H0", "mounting": {"default": "NOM", "calcn": "FA_HINGE_G"}, "label": "REVISED PRIMARY: nominal except calcn = ankle hinge axis + flat-foot gravity"},
+    "P2std":  {"heading": "H0", "accel_sign": "standard", "mounting": {"default": "ALT_STANDARD_SIGN"}, "label": "convention sensitivity: frames + gravity under the standard accelerometer sign"}
+  },
+  "revised_primary": "F_HG",
+  "revised_primary_rationale": [
+    "pelvis: full 3D correction not identifiable (Klein-modded restart spread, low excitation) -> C_nom",
+    "femur/tibia: no estimator recovers the identifiable duplicate relative rotation better than ~18 deg and axis-only corrections cannot fix twist -> C_nom (alternatives reported as secondary branches)",
+    "calcn: sign-definite foot-frame test shows the nominal (drawn) foot frame is rolled ~45-60 deg (native z lateral-up); flat-foot gravity is an independent, justified pose constraint and the hinge ankle axis is consistent with gyro PCA -> hinge + gravity TRIAD"
+  ],
+  "decision_rule": "chosen from IMU-only diagnostics BEFORE template scoring; never from template agreement",
+  "contrasts": [
+    ["P3", "P2", "original primary (recomputed on identical cycles)"],
+    ["P3pn", "P3", "pelvis isolation (inherited heading)"],
+    ["P3hpn", "P3h", "pelvis isolation (zero heading)"],
+    ["P3pn", "P3hpn", "heading convention sensitivity (limbs AMP, pelvis nominal)"],
+    ["P3hpn", "P2", "amplitude assignment, pelvis nominal, zero heading"],
+    ["NOMRpn", "P2", "RSS nominal-geometry assignment, pelvis nominal"],
+    ["FAP", "P2", "gyro-PCA functional axis (no RSS)"],
+    ["FAH", "P2", "hinge functional axis (no RSS)"],
+    ["FAHG", "P2", "hinge + foot gravity (no RSS)"],
+    ["RFA", "P2", "RSS axis nearest model axis"],
+    ["RFAA", "P2", "RSS dominant-amplitude axis"],
+    ["F_AMP", "P2", "ankle isolation: calcn from original RSS"],
+    ["F_G", "P2", "ankle isolation: calcn from stance gravity only"],
+    ["F_HG", "P2", "REVISED PRIMARY vs P2"],
+    ["F_HG", "F_AMP", "ankle: functional+gravity vs RSS calcn"],
+    ["P2std", "P2", "convention sensitivity: standard accelerometer sign"]
+  ],
+  "analysis_set": "paired_complete_all: a cycle is scored only if it is valid in EVERY branch listed here and the four reused original branches (identical valid samples)",
+  "practical_improvement_threshold_delta_r": 0.05
+}

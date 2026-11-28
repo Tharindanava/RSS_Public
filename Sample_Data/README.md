@@ -20,10 +20,13 @@ the QArm analysis uses the gyroscope of the wrist node in **deg/s**).
 
 ## Your own recordings
 
-`HMA_Dashboard`, `hilbert_analysis` and `gait_analysis` expect human-motion recordings under
-`Sample_Data/Human_Motion/<subject>/<terrain>/<experiment>/<recording>.csv` (wide-format logs with `device<k>_IMU<j>_{AX..GZ}`
-columns; the segment ↔ sensor mapping is `SEGMENT_SENSOR_MAPPING` in `rss/sensor_layout.py`). `rss run-config` mirrors that
-hierarchy under the output root, so RSS results end up in `outputs/rss/Human_Motion/<subject>/<terrain>/…`. The folder name
-`Human_Motion` is the constant `HUMAN_MOTION_DIR` in `HMA_Dashboard/catalog.py` and `hilbert_analysis/pipeline.py`. No human
-recordings are distributed with this repository; `scripts/make_demo_outputs.py` writes synthetic RSS-style *outputs* so the
-analysis tools and the dashboard can be tried without them.
+`python -m rss run-config` reads human-motion recordings as wide-format logs with `device<k>_IMU<j>_{AX..GZ}` columns (the
+segment ↔ sensor mapping is `SEGMENT_SENSOR_MAPPING` in `rss/sensor_layout.py`) and mirrors the input folder hierarchy under
+the output root. No human recordings are distributed with this repository.
+
+The gait study of the paper (`rss_gait_validation*/`) expects, locally and git-ignored:
+
+* `Inhouse_Gait_Dataset/<participant>/<terrain>/<condition>/<trial>/combined_log_wide_*_Phase_*.csv` — the raw in-house recordings;
+* `Inhouse_Gait_Dataset_Processed/` — the processed RSS mode files (`limb_angle_mode.csv`) for the same recordings;
+* `Public_Datasets/` — the WBDS overground-walking dataset (Fukuchi et al., 2018) and the OpenSense gait dataset
+  (for `model_Rajagopal2015_Generic.osim`); exact paths in `rss_gait_validation/code/rgv/paths.py`.

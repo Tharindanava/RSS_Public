@@ -1,0 +1,131 @@
+{
+  "protocol": "RSS_Gait_Validation_Protocol.pdf v1.0 (24 Nov 2026)",
+  "master_seed": 42,
+  "scope": {
+    "terrain": "Flat Terrain",
+    "condition": "0,0_Walking",
+    "participants": [
+      "P01",
+      "P02"
+    ],
+    "rationale": "level overground walking in the 0,0 footwear condition is the only in-house condition comparable with a level-walking optical template; other terrains/footwear are inventoried but not scored"
+  },
+  "bout_rules": {
+    "min_duration_s": 10.0,
+    "exclude_annotation_regex": "(issue|fallen|loosen)",
+    "exclude_annotation_note": "experimenter-annotated sensor faults/remounts on the bout folder exclude the whole bout (all branches)"
+  },
+  "calibration_rule": {
+    "description": "per session (participant x recording date = one mounting): the first eligible bout (lowest trial, then phase) with >= min_strides_per_side accepted strides on both sides is the IMU-only RSS calibration bout; all other eligible bouts of the session are evaluation bouts",
+    "min_strides_per_side": 6
+  },
+  "sensor_rules": {
+    "exclude_if_invalid_in_calibration_bout": true,
+    "exclude_if_swing_sign_contradicts_nominal": true,
+    "exclude_if_gravity_angle_deg_gt": 90.0,
+    "warn_if_gravity_angle_deg_gt": 45.0,
+    "feet_gravity_source": "quiet samples (|omega| < 30 dps, ||a| - g| < 1.5 m/s^2) of the calibration bout",
+    "other_gravity_source": "whole-bout mean of the calibration bout",
+    "evaluation_bout_invalid_sensor": "dropped for that bout in every branch; coordinates whose parent or child body has no remaining sensor are marked unavailable for that bout"
+  },
+  "orientation": {
+    "accel_sign": -1.0,
+    "gravity_window_s": 5.0,
+    "initial_attitude": "R_OS(t0) = R_tilt C_nom with R_tilt the minimal rotation taking C_nom up_S(t0) to ground +Y (measured sensor tilt; body heading assumed zero = walking direction at t0); identical procedure for every branch; P2 and P3 share the SSA table",
+    "gyro_bias": "not removed (no stationary interval in the cropped Phase files)"
+  },
+  "ssa": {
+    "primary": "orientation-domain multichannel SSA fallback (protocol page 7): chart at the bout's Karcher mean, full rotation vectors, vertically stacked trajectory matrices, window L = 2 fs (repository default), eigentriples classified with the repository drift rule on their dominant-channel reconstruction, drift removed, all other eigentriples kept; single chart, guard 160 deg",
+    "primary_reason": "the existing SSA acts on componentwise integrated gyro channels, which trend under coning; removing that trend injects orientation drift on re-integration (pilot: thigh 3.2 bounded within 36 deg raw vs up to 164 deg after the existing SSA)",
+    "sensitivity": "existing rss.ssa_preprocessing.apply_ssa_preprocessing on the integrated gyro channels, orientation re-integrated from the filtered increments (branches P2g/P3g)",
+    "window_length": null,
+    "reconstruction_components": null,
+    "drift_zero_crossing_limit": 2,
+    "drift_turning_point_limit": 2,
+    "chart_guard_deg": 160.0,
+    "offline_noncausal": true
+  },
+  "rss": {
+    "implementation": "rss.solver.fit_rss (repository, process-imu defaults)",
+    "loss_type": "lagged_cross_correlation",
+    "lags": [
+      0
+    ],
+    "epochs": 200,
+    "optimizer": "adam",
+    "learning_rate": 0.1,
+    "learning_rate_end": 1e-05,
+    "matrix_parameterization": "so3",
+    "observer_signal_model": "integrated_body_rotation",
+    "n_restarts": 10,
+    "restart_seed": 42,
+    "restart_selection": "minimum best_loss (RSS objective only)",
+    "proper_tolerance": 1e-06
+  },
+  "assignment": {
+    "primary_rule": "amplitude",
+    "sensitivity_rule": "nominal",
+    "admissible_max_deg": 90.0
+  },
+  "events": {
+    "min_peak_dps": 50.0,
+    "peak_fraction": 0.35,
+    "min_stride_s": 0.7,
+    "max_stride_s": 1.8,
+    "hs_window_s": 0.35,
+    "to_window_s": 0.4,
+    "edge_s": 2.0,
+    "median_tolerance": 0.25
+  },
+  "ik": {
+    "model": "generic Rajagopal2015 (OpenSense Gait Dataset copy)",
+    "accuracy": 1e-06,
+    "lock_upper_body": true,
+    "sensor_to_opensim_rotations": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "placer": "not used (explicit frozen offsets)"
+  },
+  "branches": {
+    "P1": "no-SSA table, C_nom offsets",
+    "P2": "SSA table, C_nom offsets",
+    "P3": "SSA table, C_hat = P A C_nom offsets (primary assignment rule)",
+    "P3n": "secondary: SSA table, C_hat with nominal-geometry-only assignment rule",
+    "P3h": "secondary: SSA table rebuilt with the initial heading taken from C_hat (mount-consistent heading), C_hat offsets",
+    "P4": "secondary ablation: no-SSA table, C_hat from RSS fitted on the no-SSA calibration bout (amplitude rule)",
+    "P2g": "sensitivity: existing gyro-integral-domain SSA table, C_nom offsets",
+    "P3g": "sensitivity: existing gyro-integral-domain SSA table, C_hat from RSS fitted on that table (amplitude rule)"
+  },
+  "evaluation": {
+    "phase_points": 101,
+    "interpolation": "linear in time between consecutive ipsilateral heel strikes, no extrapolation",
+    "scored_coordinates": [
+      "hip_flexion",
+      "hip_adduction",
+      "hip_rotation",
+      "knee_angle",
+      "ankle_angle"
+    ],
+    "sides": [
+      "l",
+      "r"
+    ],
+    "flat_sd_threshold_deg": 0.1,
+    "flat_sd_sensitivity_deg": 0.5,
+    "rom_ratio_min_reference_rom_deg": 2.0,
+    "fisher_clip_eps": 1e-07,
+    "bootstrap_resamples": 2000,
+    "bootstrap_seed": 42,
+    "primary_contrast": "P3 - P2",
+    "primary_aggregate": "per participant: mean Fisher z over the 10 scored coordinate-sides (equal weight); contrast = difference of that mean between branches",
+    "practical_improvement_threshold": "P3 counts as improving on P2 only if the primary-aggregate delta r (back-transformed) is >= +0.05 in every participant with scorable data",
+    "multiplicity": "no inferential tests are run (n = 2 participants); per-coordinate contrasts are descriptive"
+  },
+  "reference": {
+    "dataset": "WBDS overground",
+    "speed": "C",
+    "subjects": "all"
+  }
+}

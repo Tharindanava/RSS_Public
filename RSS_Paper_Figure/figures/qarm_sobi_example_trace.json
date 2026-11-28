@@ -1,0 +1,42 @@
+{
+  "session": "session_2026-09-09",
+  "test_number": 1,
+  "batch_number": 1,
+  "method": "sobi",
+  "fit": "bss_baselines.fit_bss(window, 'sobi', BSSConfig(methods=BASELINE_METHODS, random_state=0)) on best30_baseline_comparison._trial_observation_window(session, test)",
+  "alignment_applied": "joint assignment + sign from practical_validation.match_and_score; mean offset NOT applied",
+  "scoring_offsets_not_applied_rad": {
+    "base": -0.06023367795087824,
+    "elbow": 0.03213553921210488,
+    "wrist": -0.051072553390666596
+  },
+  "mode_per_joint": {
+    "base": 1,
+    "elbow": 2,
+    "wrist": 3
+  },
+  "sign_per_joint": {
+    "base": 1,
+    "elbow": -1,
+    "wrist": -1
+  },
+  "reproduces_paper_scores_max_abs_diff": {
+    "base": {
+      "abs_correlation": 0.0,
+      "rmse_rad": 5.551115123125783e-17,
+      "truth_range_rad": 0.0
+    },
+    "elbow": {
+      "abs_correlation": 0.0,
+      "rmse_rad": 0.0,
+      "truth_range_rad": 2.220446049250313e-16
+    },
+    "wrist": {
+      "abs_correlation": 0.0,
+      "rmse_rad": 5.551115123125783e-17,
+      "truth_range_rad": 1.1102230246251565e-16
+    }
+  },
+  "paper_scores_source": "git:8f70377~1:paper_figures/correlation_comparison/qarm_best30_rmse.csv",
+  "csv_sha256": "42c97c86a8bf870db5a52d30a79717721593882e523aaa5a16fe87a4adcf33f4"
+}

@@ -1,0 +1,45 @@
+{
+  "_comment": "Inputs for make_figures.py. Every path below is a saved result of the current paper figures; see README.md for how membership was verified.",
+  "repo": "/marc-projects/Wearables/repos/RSS",
+  "paper_figures_commit": "8f70377~1",
+  "sim_artifacts": "/marc-projects/Wearables/repos/RMD/notebooks/artifacts/rss_validation_specialized_losses",
+  "sim_per_case_metrics": "bss_baselines/comparisons/formal_experiments/summary/per_case_metrics.csv",
+  "sim_case_dir": "rss_specialized/formal_experiments/cases/{family}/{case_id}",
+  "qarm_metrics_git_path": "paper_figures/correlation_comparison/qarm_best30_rmse.csv",
+  "qarm_matched_root": "/marc-projects/Wearables/repos/RMD/outputs/rss/RobotArm_Adam_NoSSA_Piecewise",
+  "qarm_session_folders": {
+    "session_2026-09-09": "09_09_2026_Qarmexperiments",
+    "session_2026-09-18": "18_09_2026_Qarmexperiments"
+  },
+  "families": [
+    ["harmonic", "Harmonic"],
+    ["filtered_noise", "Filtered noise"],
+    ["chirp_modulated", "Chirp modulated"],
+    ["piecewise_transient", "Piecewise transient"]
+  ],
+  "methods": [
+    ["RSS", "rss_specialized", "rss", "#d62728"],
+    ["SOBI", "sobi", "sobi", "#f5b21b"],
+    ["PCA", "pca", "pca", "#1f77b4"],
+    ["ICA", "jade_ica", "jade_ica", "#2ca02c"],
+    ["FastICA", "fastica", "fastica", "#9467bd"]
+  ],
+  "qarm_sobi_trace": "qarm_sobi_example_trace.csv",
+  "simulation_examples": {
+    "_rule": "harmonic: case designated by the paper figure script (make_harmonic_figures.py default, paper Figs. 1-2); other families: no designated case, so the first case by stable identifier (formal_<family>_01), chosen without looking at performance.",
+    "harmonic": "formal_harmonic_24",
+    "filtered_noise": "formal_filtered_noise_01",
+    "chirp_modulated": "formal_chirp_modulated_01",
+    "piecewise_transient": "formal_piecewise_transient_01"
+  },
+  "qarm_example": {
+    "_rule": "no designated QArm trace in the paper; first best-30 trial by stable identifier (session, then numeric test number).",
+    "session": "session_2026-09-09",
+    "test_number": 1
+  },
+  "qarm_joints": ["base", "elbow", "wrist"],
+  "trace_colors": ["#d62728", "#f5b21b", "#1f77b4"],
+  "column_width_in": 3.5,
+  "text_width_in": 7.16,
+  "widths_provisional": true
+}

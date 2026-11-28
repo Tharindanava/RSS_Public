@@ -1,0 +1,126 @@
+{
+ "inputs": {
+  "/marc-projects/Wearables/repos/RSS/rss_gait_validation_processed/results/waveforms.csv": {
+   "sha256": "c107b83f39fb32568b019477455f274192e29b38ccaeac8976cb1f353d0169f3",
+   "bytes": 582758,
+   "role": "mean +- SD joint-angle waveforms per condition"
+  },
+  "/marc-projects/Wearables/repos/RSS/rss_gait_validation_processed/results/participant_metrics.csv": {
+   "sha256": "d72f5ff621c78fa889eb8e1879d9a083e0c8cf514c828424b6c8df7351d309c8",
+   "bytes": 11879,
+   "role": "per-coordinate participant metrics (r, z)"
+  },
+  "/marc-projects/Wearables/repos/RSS/rss_gait_validation_processed/results/condition_aggregate.csv": {
+   "sha256": "30b710b9c174a602a3f8f65c4a9617552c57d4269c1706e1613a2a551dc64b9a",
+   "bytes": 1118,
+   "role": "participant aggregate r over coordinates"
+  },
+  "/marc-projects/Wearables/repos/RSS/rss_gait_validation/manifests/reference_template.csv": {
+   "sha256": "7df8bda6525623f6831255f2ba9caa43ea36041b0170ef4e1d42233019622e21",
+   "bytes": 59779,
+   "role": "WBDS reference template (mean +- SD over 42 subjects)"
+  }
+ },
+ "side_plotted": "r",
+ "cycles_per_panel": {
+  "IK_RAW/hip_flexion_r": 61,
+  "IK_SSA/hip_flexion_r": 61,
+  "IK_SSA_RSS/hip_flexion_r": 61,
+  "IK_RAW/hip_adduction_r": 61,
+  "IK_SSA/hip_adduction_r": 61,
+  "IK_SSA_RSS/hip_adduction_r": 61,
+  "IK_RAW/hip_rotation_r": 61,
+  "IK_SSA/hip_rotation_r": 61,
+  "IK_SSA_RSS/hip_rotation_r": 61
+ },
+ "cycles_per_panel_both_sides_figure": {
+  "IK_RAW/hip_flexion_l": 65,
+  "IK_SSA/hip_flexion_l": 65,
+  "IK_SSA_RSS/hip_flexion_l": 65,
+  "IK_RAW/hip_flexion_r": 61,
+  "IK_SSA/hip_flexion_r": 61,
+  "IK_SSA_RSS/hip_flexion_r": 61,
+  "IK_RAW/hip_adduction_l": 65,
+  "IK_SSA/hip_adduction_l": 65,
+  "IK_SSA_RSS/hip_adduction_l": 65,
+  "IK_RAW/hip_adduction_r": 61,
+  "IK_SSA/hip_adduction_r": 61,
+  "IK_SSA_RSS/hip_adduction_r": 61,
+  "IK_RAW/hip_rotation_l": 65,
+  "IK_SSA/hip_rotation_l": 65,
+  "IK_SSA_RSS/hip_rotation_l": 65,
+  "IK_RAW/hip_rotation_r": 61,
+  "IK_SSA/hip_rotation_r": 61,
+  "IK_SSA_RSS/hip_rotation_r": 61
+ },
+ "cycles_per_panel_all_joints_figure": {
+  "IK_RAW/hip_flexion_l": 65,
+  "IK_SSA/hip_flexion_l": 65,
+  "IK_SSA_RSS/hip_flexion_l": 65,
+  "IK_RAW/hip_flexion_r": 61,
+  "IK_SSA/hip_flexion_r": 61,
+  "IK_SSA_RSS/hip_flexion_r": 61,
+  "IK_RAW/hip_adduction_l": 65,
+  "IK_SSA/hip_adduction_l": 65,
+  "IK_SSA_RSS/hip_adduction_l": 65,
+  "IK_RAW/hip_adduction_r": 61,
+  "IK_SSA/hip_adduction_r": 61,
+  "IK_SSA_RSS/hip_adduction_r": 61,
+  "IK_RAW/hip_rotation_l": 65,
+  "IK_SSA/hip_rotation_l": 65,
+  "IK_SSA_RSS/hip_rotation_l": 65,
+  "IK_RAW/hip_rotation_r": 61,
+  "IK_SSA/hip_rotation_r": 61,
+  "IK_SSA_RSS/hip_rotation_r": 61,
+  "IK_RAW/knee_angle_l": 65,
+  "IK_SSA/knee_angle_l": 65,
+  "IK_SSA_RSS/knee_angle_l": 65,
+  "IK_RAW/knee_angle_r": 61,
+  "IK_SSA/knee_angle_r": 61,
+  "IK_SSA_RSS/knee_angle_r": 61,
+  "IK_RAW/ankle_angle_l": 65,
+  "IK_SSA/ankle_angle_l": 65,
+  "IK_SSA_RSS/ankle_angle_l": 65,
+  "IK_RAW/ankle_angle_r": 61,
+  "IK_SSA/ankle_angle_r": 61,
+  "IK_SSA_RSS/ankle_angle_r": 61
+ },
+ "table": [
+  [
+   "Hip flexion",
+   0.7981,
+   0.7679,
+   0.8855
+  ],
+  [
+   "Hip adduction",
+   0.746,
+   0.7592,
+   0.8539
+  ],
+  [
+   "Hip rotation",
+   0.1033,
+   0.2374,
+   0.6434
+  ],
+  [
+   "Knee flexion",
+   0.9243,
+   0.9213,
+   0.9132
+  ],
+  [
+   "Ankle dorsiflexion",
+   0.5755,
+   0.6729,
+   0.8595
+  ],
+  [
+   "All coordinates",
+   0.7098,
+   0.732,
+   0.8496
+  ]
+ ]
+}

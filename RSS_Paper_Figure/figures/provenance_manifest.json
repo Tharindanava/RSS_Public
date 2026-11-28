@@ -1,0 +1,474 @@
+{
+  "inputs": {
+    "/marc-projects/Wearables/repos/RMD/notebooks/artifacts/rss_validation_specialized_losses/bss_baselines/comparisons/formal_experiments/summary/per_case_metrics.csv": {
+      "sha256": "fc5380e0f100bf8a679dd1851b8558bd3459598c6da0b193f38cd149ef99a38b",
+      "bytes": 1735831,
+      "role": "simulation per-case metrics (paper Table I / boxplots)"
+    },
+    "/marc-projects/Wearables/repos/RMD/notebooks/artifacts/rss_validation_specialized_losses/rss_specialized/formal_experiments/cases/harmonic/formal_harmonic_24/source_comparison.csv": {
+      "sha256": "4cd05a6fa3530a7769ca4f39fead8d2f96297590fddb600b7bfa0c568167b220",
+      "bytes": 200935,
+      "role": "formal_harmonic_24: ground truth + RSS sources"
+    },
+    "/marc-projects/Wearables/repos/RMD/notebooks/artifacts/rss_validation_specialized_losses/rss_specialized/formal_experiments/cases/harmonic/formal_harmonic_24/observed_signals.csv": {
+      "sha256": "fb388f6c9ed20ac1198d00368b4b34a343935b58124a5d0812dd7ad3d759b21f",
+      "bytes": 71343,
+      "role": "formal_harmonic_24: observer angle channels"
+    },
+    "/marc-projects/Wearables/repos/RMD/notebooks/artifacts/rss_validation_specialized_losses/rss_specialized/formal_experiments/cases/harmonic/formal_harmonic_24/metrics.json": {
+      "sha256": "69dd2e1a6cfa48a9e57bb118ff90a76244993d932ff6657e79fdd4c9da5c56e5",
+      "bytes": 9668,
+      "role": "formal_harmonic_24: scenario + match metadata"
+    },
+    "/marc-projects/Wearables/repos/RMD/notebooks/artifacts/rss_validation_specialized_losses/rss_specialized/formal_experiments/cases/filtered_noise/formal_filtered_noise_01/source_comparison.csv": {
+      "sha256": "d35baeec5f0034bb2a2406731fee617fd75919f6a298cf98a340b2f55394a365",
+      "bytes": 138513,
+      "role": "formal_filtered_noise_01: ground truth + RSS sources"
+    },
+    "/marc-projects/Wearables/repos/RMD/notebooks/artifacts/rss_validation_specialized_losses/rss_specialized/formal_experiments/cases/filtered_noise/formal_filtered_noise_01/observed_signals.csv": {
+      "sha256": "870b394dd560f179ea3c0aea0f59b1b961e12851ee51d0c20c3649a7e86f7738",
+      "bytes": 48913,
+      "role": "formal_filtered_noise_01: observer angle channels"
+    },
+    "/marc-projects/Wearables/repos/RMD/notebooks/artifacts/rss_validation_specialized_losses/rss_specialized/formal_experiments/cases/filtered_noise/formal_filtered_noise_01/metrics.json": {
+      "sha256": "976cca73b547df78841d7e0bc0d24b02f484b9a97f2092785febd161a0ac0c8a",
+      "bytes": 9700,
+      "role": "formal_filtered_noise_01: scenario + match metadata"
+    },
+    "/marc-projects/Wearables/repos/RMD/notebooks/artifacts/rss_validation_specialized_losses/rss_specialized/formal_experiments/cases/chirp_modulated/formal_chirp_modulated_01/source_comparison.csv": {
+      "sha256": "5ffd56d2adff5473772b0a7dcc76ebdf10a10f268f4d9759e63cfd2203dbeae5",
+      "bytes": 136047,
+      "role": "formal_chirp_modulated_01: ground truth + RSS sources"
+    },
+    "/marc-projects/Wearables/repos/RMD/notebooks/artifacts/rss_validation_specialized_losses/rss_specialized/formal_experiments/cases/chirp_modulated/formal_chirp_modulated_01/observed_signals.csv": {
+      "sha256": "7fd41999f2088034d99b18ead0a91b2aec87131bddfccf7e61deb305abd2fd12",
+      "bytes": 48820,
+      "role": "formal_chirp_modulated_01: observer angle channels"
+    },
+    "/marc-projects/Wearables/repos/RMD/notebooks/artifacts/rss_validation_specialized_losses/rss_specialized/formal_experiments/cases/chirp_modulated/formal_chirp_modulated_01/metrics.json": {
+      "sha256": "9e3d4dee4a8e9f0848240bd2cfe801fc6247288a0689c95e81f3f8efd19d679d",
+      "bytes": 9652,
+      "role": "formal_chirp_modulated_01: scenario + match metadata"
+    },
+    "/marc-projects/Wearables/repos/RMD/notebooks/artifacts/rss_validation_specialized_losses/rss_specialized/formal_experiments/cases/piecewise_transient/formal_piecewise_transient_01/source_comparison.csv": {
+      "sha256": "93867026d1bdd04ddc6389fcf01133b20d9fea41a8907a4f1f41153b605b75fe",
+      "bytes": 136617,
+      "role": "formal_piecewise_transient_01: ground truth + RSS sources"
+    },
+    "/marc-projects/Wearables/repos/RMD/notebooks/artifacts/rss_validation_specialized_losses/rss_specialized/formal_experiments/cases/piecewise_transient/formal_piecewise_transient_01/observed_signals.csv": {
+      "sha256": "3b3545004245e75b5aa10d93464151f98cde4a3c94b208694faaa22f560e4c89",
+      "bytes": 48753,
+      "role": "formal_piecewise_transient_01: observer angle channels"
+    },
+    "/marc-projects/Wearables/repos/RMD/notebooks/artifacts/rss_validation_specialized_losses/rss_specialized/formal_experiments/cases/piecewise_transient/formal_piecewise_transient_01/metrics.json": {
+      "sha256": "67b40cd7befc5bf49e7dc53a49bd98490e71e75adbf5f731c097f24e093155fe",
+      "bytes": 9653,
+      "role": "formal_piecewise_transient_01: scenario + match metadata"
+    },
+    "git:2d12cbcf5ed06a404f375d9a6793a1aa42ac1e16:paper_figures/correlation_comparison/qarm_best30_rmse.csv": {
+      "sha256": "9e93e5d73b5aa28225110f2223cc48d216246f9b945a112697bdee6facd88613",
+      "bytes": 49790,
+      "git_blob": "6e5d38ff0132c105f9845f474432d62272c612a5",
+      "role": "QArm best-30 per-joint metrics (paper Table I / boxplots)"
+    },
+    "/marc-projects/Wearables/repos/RMD/outputs/rss/RobotArm_Adam_NoSSA_Piecewise/09_09_2026_Qarmexperiments/matched/test_1.csv": {
+      "sha256": "7868bec37863d0672e9541285895db64c8a2850afc6784bd38549a710cf616b8",
+      "bytes": 548640,
+      "role": "QArm example trial: measured joint angles + matched RSS sources"
+    },
+    "/marc-projects/Wearables/repos/RSS/RSS_Paper_Figure/figures/qarm_sobi_example_trace.csv": {
+      "sha256": "42c97c86a8bf870db5a52d30a79717721593882e523aaa5a16fe87a4adcf33f4",
+      "bytes": 411231,
+      "role": "QArm example trial: SOBI reconstruction (paper refit, verified)"
+    },
+    "/marc-projects/Wearables/repos/RSS/RSS_Paper_Figure/figures/qarm_sobi_example_trace.json": {
+      "sha256": "7299d6956102e701ac14bad7849d6c584223bd8f430eaeef48d211fceefcdcf9",
+      "bytes": 1300,
+      "role": "SOBI trace verification record"
+    }
+  },
+  "panels": {
+    "fig_simulation_sources (a)": {
+      "inputs": [
+        "/marc-projects/Wearables/repos/RMD/notebooks/artifacts/rss_validation_specialized_losses/rss_specialized/formal_experiments/cases/harmonic/formal_harmonic_24/source_comparison.csv"
+      ],
+      "columns": [
+        "time_seconds",
+        "true_source_1",
+        "true_source_2",
+        "true_source_3"
+      ],
+      "case": "formal_harmonic_24",
+      "frames": 1080,
+      "amplitude_tier": "medium",
+      "seed": 20023
+    },
+    "fig_simulation_sources (b)": {
+      "inputs": [
+        "/marc-projects/Wearables/repos/RMD/notebooks/artifacts/rss_validation_specialized_losses/rss_specialized/formal_experiments/cases/filtered_noise/formal_filtered_noise_01/source_comparison.csv"
+      ],
+      "columns": [
+        "time_seconds",
+        "true_source_1",
+        "true_source_2",
+        "true_source_3"
+      ],
+      "case": "formal_filtered_noise_01",
+      "frames": 720,
+      "amplitude_tier": "low",
+      "seed": 20101
+    },
+    "fig_simulation_sources (c)": {
+      "inputs": [
+        "/marc-projects/Wearables/repos/RMD/notebooks/artifacts/rss_validation_specialized_losses/rss_specialized/formal_experiments/cases/chirp_modulated/formal_chirp_modulated_01/source_comparison.csv"
+      ],
+      "columns": [
+        "time_seconds",
+        "true_source_1",
+        "true_source_2",
+        "true_source_3"
+      ],
+      "case": "formal_chirp_modulated_01",
+      "frames": 720,
+      "amplitude_tier": "low",
+      "seed": 20202
+    },
+    "fig_simulation_sources (d)": {
+      "inputs": [
+        "/marc-projects/Wearables/repos/RMD/notebooks/artifacts/rss_validation_specialized_losses/rss_specialized/formal_experiments/cases/piecewise_transient/formal_piecewise_transient_01/source_comparison.csv"
+      ],
+      "columns": [
+        "time_seconds",
+        "true_source_1",
+        "true_source_2",
+        "true_source_3"
+      ],
+      "case": "formal_piecewise_transient_01",
+      "frames": 720,
+      "amplitude_tier": "low",
+      "seed": 20303
+    },
+    "fig_simulation_results (c)": {
+      "inputs": [
+        "/marc-projects/Wearables/repos/RMD/notebooks/artifacts/rss_validation_specialized_losses/rss_specialized/formal_experiments/cases/harmonic/formal_harmonic_24/observed_signals.csv",
+        "/marc-projects/Wearables/repos/RMD/notebooks/artifacts/rss_validation_specialized_losses/rss_specialized/formal_experiments/cases/harmonic/formal_harmonic_24/source_comparison.csv"
+      ],
+      "columns": {
+        "Mixed": [
+          "observer_1",
+          "observer_2",
+          "observer_3"
+        ],
+        "S_k + GT": [
+          "true_source_k",
+          "rss_source_k (stored matched + sign-aligned output)"
+        ]
+      },
+      "case": "formal_harmonic_24",
+      "frames": 1080,
+      "amplitude_tier": "medium",
+      "seed": 20023,
+      "stored_match_permutation": [
+        0,
+        1,
+        2
+      ],
+      "stored_match_signs": [
+        -1.0,
+        1.0,
+        -1.0
+      ]
+    },
+    "fig_simulation_results (d)": {
+      "inputs": [
+        "/marc-projects/Wearables/repos/RMD/notebooks/artifacts/rss_validation_specialized_losses/rss_specialized/formal_experiments/cases/filtered_noise/formal_filtered_noise_01/observed_signals.csv",
+        "/marc-projects/Wearables/repos/RMD/notebooks/artifacts/rss_validation_specialized_losses/rss_specialized/formal_experiments/cases/filtered_noise/formal_filtered_noise_01/source_comparison.csv"
+      ],
+      "columns": {
+        "Mixed": [
+          "observer_1",
+          "observer_2",
+          "observer_3"
+        ],
+        "S_k + GT": [
+          "true_source_k",
+          "rss_source_k (stored matched + sign-aligned output)"
+        ]
+      },
+      "case": "formal_filtered_noise_01",
+      "frames": 720,
+      "amplitude_tier": "low",
+      "seed": 20101,
+      "stored_match_permutation": [
+        1,
+        2,
+        0
+      ],
+      "stored_match_signs": [
+        -1.0,
+        -1.0,
+        1.0
+      ]
+    },
+    "fig_simulation_results (e)": {
+      "inputs": [
+        "/marc-projects/Wearables/repos/RMD/notebooks/artifacts/rss_validation_specialized_losses/rss_specialized/formal_experiments/cases/chirp_modulated/formal_chirp_modulated_01/observed_signals.csv",
+        "/marc-projects/Wearables/repos/RMD/notebooks/artifacts/rss_validation_specialized_losses/rss_specialized/formal_experiments/cases/chirp_modulated/formal_chirp_modulated_01/source_comparison.csv"
+      ],
+      "columns": {
+        "Mixed": [
+          "observer_1",
+          "observer_2",
+          "observer_3"
+        ],
+        "S_k + GT": [
+          "true_source_k",
+          "rss_source_k (stored matched + sign-aligned output)"
+        ]
+      },
+      "case": "formal_chirp_modulated_01",
+      "frames": 720,
+      "amplitude_tier": "low",
+      "seed": 20202,
+      "stored_match_permutation": [
+        1,
+        0,
+        2
+      ],
+      "stored_match_signs": [
+        1.0,
+        -1.0,
+        1.0
+      ]
+    },
+    "fig_simulation_results (f)": {
+      "inputs": [
+        "/marc-projects/Wearables/repos/RMD/notebooks/artifacts/rss_validation_specialized_losses/rss_specialized/formal_experiments/cases/piecewise_transient/formal_piecewise_transient_01/observed_signals.csv",
+        "/marc-projects/Wearables/repos/RMD/notebooks/artifacts/rss_validation_specialized_losses/rss_specialized/formal_experiments/cases/piecewise_transient/formal_piecewise_transient_01/source_comparison.csv"
+      ],
+      "columns": {
+        "Mixed": [
+          "observer_1",
+          "observer_2",
+          "observer_3"
+        ],
+        "S_k + GT": [
+          "true_source_k",
+          "rss_source_k (stored matched + sign-aligned output)"
+        ]
+      },
+      "case": "formal_piecewise_transient_01",
+      "frames": 720,
+      "amplitude_tier": "low",
+      "seed": 20303,
+      "stored_match_permutation": [
+        0,
+        1,
+        2
+      ],
+      "stored_match_signs": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "fig_simulation_results (a)": {
+      "inputs": [
+        "/marc-projects/Wearables/repos/RMD/notebooks/artifacts/rss_validation_specialized_losses/bss_baselines/comparisons/formal_experiments/summary/per_case_metrics.csv"
+      ],
+      "column": "mean_source_rmse",
+      "filter": "family in 4 families; method_key in rss_specialized, pca, jade_ica, fastica, sobi (rss_corr_baseline excluded, as in the paper)",
+      "unit": "one value per simulated case (mean over its three sources)",
+      "n_per_box": {
+        "Harmonic / RSS": 50,
+        "Harmonic / SOBI": 50,
+        "Harmonic / PCA": 50,
+        "Harmonic / ICA": 50,
+        "Harmonic / FastICA": 50,
+        "Filtered noise / RSS": 50,
+        "Filtered noise / SOBI": 50,
+        "Filtered noise / PCA": 50,
+        "Filtered noise / ICA": 50,
+        "Filtered noise / FastICA": 50,
+        "Chirp modulated / RSS": 50,
+        "Chirp modulated / SOBI": 50,
+        "Chirp modulated / PCA": 50,
+        "Chirp modulated / ICA": 50,
+        "Chirp modulated / FastICA": 50,
+        "Piecewise transient / RSS": 50,
+        "Piecewise transient / SOBI": 50,
+        "Piecewise transient / PCA": 50,
+        "Piecewise transient / ICA": 50,
+        "Piecewise transient / FastICA": 50
+      }
+    },
+    "fig_simulation_results (b)": {
+      "inputs": [
+        "/marc-projects/Wearables/repos/RMD/notebooks/artifacts/rss_validation_specialized_losses/bss_baselines/comparisons/formal_experiments/summary/per_case_metrics.csv"
+      ],
+      "column": "mean_abs_source_correlation",
+      "filter": "family in 4 families; method_key in rss_specialized, pca, jade_ica, fastica, sobi (rss_corr_baseline excluded, as in the paper)",
+      "unit": "one value per simulated case (mean over its three sources)",
+      "n_per_box": {
+        "Harmonic / RSS": 50,
+        "Harmonic / SOBI": 50,
+        "Harmonic / PCA": 50,
+        "Harmonic / ICA": 50,
+        "Harmonic / FastICA": 50,
+        "Filtered noise / RSS": 50,
+        "Filtered noise / SOBI": 50,
+        "Filtered noise / PCA": 50,
+        "Filtered noise / ICA": 50,
+        "Filtered noise / FastICA": 50,
+        "Chirp modulated / RSS": 50,
+        "Chirp modulated / SOBI": 50,
+        "Chirp modulated / PCA": 50,
+        "Chirp modulated / ICA": 50,
+        "Chirp modulated / FastICA": 50,
+        "Piecewise transient / RSS": 50,
+        "Piecewise transient / SOBI": 50,
+        "Piecewise transient / PCA": 50,
+        "Piecewise transient / ICA": 50,
+        "Piecewise transient / FastICA": 50
+      }
+    },
+    "fig_qarm_results (a)": {
+      "inputs": [
+        "git:8f70377~1:paper_figures/correlation_comparison/qarm_best30_rmse.csv"
+      ],
+      "column": "nrmse_range",
+      "aggregation": "mean over base/elbow/wrist per (method, session, test_number), as in the paper script",
+      "n_per_box": {
+        "RSS": 30,
+        "SOBI": 30,
+        "PCA": 30,
+        "ICA": 30,
+        "FastICA": 30
+      }
+    },
+    "fig_qarm_results (b)": {
+      "inputs": [
+        "git:8f70377~1:paper_figures/correlation_comparison/qarm_best30_rmse.csv"
+      ],
+      "column": "abs_correlation",
+      "aggregation": "mean over base/elbow/wrist per (method, session, test_number), as in the paper script",
+      "n_per_box": {
+        "RSS": 30,
+        "SOBI": 30,
+        "PCA": 30,
+        "ICA": 30,
+        "FastICA": 30
+      }
+    },
+    "fig_qarm_results (c)": {
+      "inputs": [
+        "/marc-projects/Wearables/repos/RMD/outputs/rss/RobotArm_Adam_NoSSA_Piecewise/09_09_2026_Qarmexperiments/matched/test_1.csv",
+        "/marc-projects/Wearables/repos/RSS/RSS_Paper_Figure/figures/qarm_sobi_example_trace.csv"
+      ],
+      "columns": [
+        "time_s",
+        "measured_base_rad",
+        "source_base (RSS)",
+        "sobi_base (SOBI)"
+      ],
+      "trial": "session_2026-09-09 test 1",
+      "note": "RSS plotted as stored (joint assignment + sign by build_matched_rss_sources.py; no offset). SOBI = paper's deterministic refit, reproduces saved paper SOBI scores; assignment + sign from match_and_score, no offset (see qarm_sobi_example_trace.json)"
+    },
+    "fig_qarm_results (d)": {
+      "inputs": [
+        "/marc-projects/Wearables/repos/RMD/outputs/rss/RobotArm_Adam_NoSSA_Piecewise/09_09_2026_Qarmexperiments/matched/test_1.csv",
+        "/marc-projects/Wearables/repos/RSS/RSS_Paper_Figure/figures/qarm_sobi_example_trace.csv"
+      ],
+      "columns": [
+        "time_s",
+        "measured_elbow_rad",
+        "source_elbow (RSS)",
+        "sobi_elbow (SOBI)"
+      ],
+      "trial": "session_2026-09-09 test 1",
+      "note": "RSS plotted as stored (joint assignment + sign by build_matched_rss_sources.py; no offset). SOBI = paper's deterministic refit, reproduces saved paper SOBI scores; assignment + sign from match_and_score, no offset (see qarm_sobi_example_trace.json)"
+    },
+    "fig_qarm_results (e)": {
+      "inputs": [
+        "/marc-projects/Wearables/repos/RMD/outputs/rss/RobotArm_Adam_NoSSA_Piecewise/09_09_2026_Qarmexperiments/matched/test_1.csv",
+        "/marc-projects/Wearables/repos/RSS/RSS_Paper_Figure/figures/qarm_sobi_example_trace.csv"
+      ],
+      "columns": [
+        "time_s",
+        "measured_wrist_rad",
+        "source_wrist (RSS)",
+        "sobi_wrist (SOBI)"
+      ],
+      "trial": "session_2026-09-09 test 1",
+      "note": "RSS plotted as stored (joint assignment + sign by build_matched_rss_sources.py; no offset). SOBI = paper's deterministic refit, reproduces saved paper SOBI scores; assignment + sign from match_and_score, no offset (see qarm_sobi_example_trace.json)"
+    }
+  },
+  "sample_counts": {
+    "simulation": {
+      "Harmonic / RSS": 50,
+      "Harmonic / SOBI": 50,
+      "Harmonic / PCA": 50,
+      "Harmonic / ICA": 50,
+      "Harmonic / FastICA": 50,
+      "Filtered noise / RSS": 50,
+      "Filtered noise / SOBI": 50,
+      "Filtered noise / PCA": 50,
+      "Filtered noise / ICA": 50,
+      "Filtered noise / FastICA": 50,
+      "Chirp modulated / RSS": 50,
+      "Chirp modulated / SOBI": 50,
+      "Chirp modulated / PCA": 50,
+      "Chirp modulated / ICA": 50,
+      "Chirp modulated / FastICA": 50,
+      "Piecewise transient / RSS": 50,
+      "Piecewise transient / SOBI": 50,
+      "Piecewise transient / PCA": 50,
+      "Piecewise transient / ICA": 50,
+      "Piecewise transient / FastICA": 50
+    },
+    "qarm": {
+      "RSS": 30,
+      "SOBI": 30,
+      "PCA": 30,
+      "ICA": 30,
+      "FastICA": 30
+    }
+  },
+  "examples": {
+    "harmonic": {
+      "root": "/marc-projects/Wearables/repos/RMD/notebooks/artifacts/rss_validation_specialized_losses/rss_specialized/formal_experiments/cases/harmonic/formal_harmonic_24",
+      "frames": 1080,
+      "tier": "medium",
+      "seed": 20023,
+      "case_id": "formal_harmonic_24"
+    },
+    "filtered_noise": {
+      "root": "/marc-projects/Wearables/repos/RMD/notebooks/artifacts/rss_validation_specialized_losses/rss_specialized/formal_experiments/cases/filtered_noise/formal_filtered_noise_01",
+      "frames": 720,
+      "tier": "low",
+      "seed": 20101,
+      "case_id": "formal_filtered_noise_01"
+    },
+    "chirp_modulated": {
+      "root": "/marc-projects/Wearables/repos/RMD/notebooks/artifacts/rss_validation_specialized_losses/rss_specialized/formal_experiments/cases/chirp_modulated/formal_chirp_modulated_01",
+      "frames": 720,
+      "tier": "low",
+      "seed": 20202,
+      "case_id": "formal_chirp_modulated_01"
+    },
+    "piecewise_transient": {
+      "root": "/marc-projects/Wearables/repos/RMD/notebooks/artifacts/rss_validation_specialized_losses/rss_specialized/formal_experiments/cases/piecewise_transient/formal_piecewise_transient_01",
+      "frames": 720,
+      "tier": "low",
+      "seed": 20303,
+      "case_id": "formal_piecewise_transient_01"
+    },
+    "qarm": {
+      "session": "session_2026-09-09",
+      "test_number": 1,
+      "path": "/marc-projects/Wearables/repos/RMD/outputs/rss/RobotArm_Adam_NoSSA_Piecewise/09_09_2026_Qarmexperiments/matched/test_1.csv",
+      "duration_s": 30.0,
+      "samples": 3000
+    }
+  }
+}

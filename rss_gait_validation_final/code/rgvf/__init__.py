@@ -1,0 +1,6 @@
+"""Final four-condition comparison of the RSS gait-validation data (OpenSense IK x {raw, SSA, SSA+RSS} and a
+direct no-IK relative-rotation method).  Original (rgv) and revision (rgvr) packages are imported read-only."""
+import os
+
+for _v in ("OMP_NUM_THREADS", "MKL_NUM_THREADS", "OPENBLAS_NUM_THREADS", "NUMEXPR_NUM_THREADS"):
+    os.environ.setdefault(_v, "1")

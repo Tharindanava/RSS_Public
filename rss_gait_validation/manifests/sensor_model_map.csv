@@ -1,0 +1,27 @@
+sid,device_columns,connection_S2,side,sensor_class,model_body,in_lower_body_ik,ik_label,weight_rule,attachment_note
+5.3,device5_IMU3,Pelvis -> lower spine,mid,torso,pelvis,True,pelvis_imu_5_3,body total weight 1 split equally among included IMUs,"lower back / sacrum, mapped to pelvis (Rajagopal has no lumbar body); not physically verified"
+9.3,device9_IMU3,Mid spine -> upper spine,mid,torso,torso,False,,,upper back; lumbar locked in lower-body IK -> not used
+9.1,device9_IMU1,Neck -> left shoulder,l,shoulder,torso,False,,,"upper body: secondary, no matched optical coordinates -> not used"
+9.2,device9_IMU2,Neck -> right shoulder,r,shoulder,torso,False,,,"upper body: secondary, no matched optical coordinates -> not used"
+4.2,device4_IMU2,Left shoulder -> elbow,l,limb_l,humerus_l,False,,,"upper body: secondary, no matched optical coordinates -> not used"
+4.1,device4_IMU1,Left shoulder -> elbow,l,limb_l,humerus_l,False,,,"upper body: secondary, no matched optical coordinates -> not used"
+7.3,device7_IMU3,Left elbow -> hand,l,limb_l,radius_l,False,,,"upper body: secondary, no matched optical coordinates -> not used"
+7.2,device7_IMU2,Left elbow -> hand,l,limb_l,radius_l,False,,,"upper body: secondary, no matched optical coordinates -> not used"
+7.1,device7_IMU1,Left hand -> wrist,l,limb_l,hand_l,False,,,"upper body: secondary, no matched optical coordinates -> not used"
+2.2,device2_IMU2,Right shoulder -> elbow,r,limb_r,humerus_r,False,,,"upper body: secondary, no matched optical coordinates -> not used"
+2.1,device2_IMU1,Right shoulder -> elbow,r,limb_r,humerus_r,False,,,"upper body: secondary, no matched optical coordinates -> not used"
+6.3,device6_IMU3,Right elbow -> hand,r,limb_r,radius_r,False,,,"upper body: secondary, no matched optical coordinates -> not used"
+6.2,device6_IMU2,Right elbow -> hand,r,limb_r,radius_r,False,,,"upper body: secondary, no matched optical coordinates -> not used"
+6.1,device6_IMU1,Right hand -> wrist,r,limb_r,hand_r,False,,,"upper body: secondary, no matched optical coordinates -> not used"
+5.1,device5_IMU1,Pelvis -> left hip,l,hip_region,pelvis,False,,,hip-region sensor; 3D frame unresolved (2D drawing only) -> not used
+5.2,device5_IMU2,Pelvis -> right hip,r,hip_region,pelvis,False,,,hip-region sensor; 3D frame unresolved (2D drawing only) -> not used
+3.2,device3_IMU2,Left hip -> knee,l,limb_l,femur_l,True,femur_l_imu_3_2,body total weight 1 split equally among included IMUs,
+3.1,device3_IMU1,Left hip -> knee,l,limb_l,femur_l,True,femur_l_imu_3_1,body total weight 1 split equally among included IMUs,
+8.3,device8_IMU3,Left knee -> ankle,l,limb_l,tibia_l,True,tibia_l_imu_8_3,body total weight 1 split equally among included IMUs,
+8.2,device8_IMU2,Left knee -> ankle,l,limb_l,tibia_l,True,tibia_l_imu_8_2,body total weight 1 split equally among included IMUs,
+8.1,device8_IMU1,Left ankle -> foot,l,foot_l,calcn_l,True,calcn_l_imu_8_1,body total weight 1 split equally among included IMUs,
+1.2,device1_IMU2,Right hip -> knee,r,limb_r,femur_r,True,femur_r_imu_1_2,body total weight 1 split equally among included IMUs,
+1.1,device1_IMU1,Right hip -> knee,r,limb_r,femur_r,True,femur_r_imu_1_1,body total weight 1 split equally among included IMUs,
+10.3,device10_IMU3,Right knee -> ankle,r,limb_r,tibia_r,True,tibia_r_imu_10_3,body total weight 1 split equally among included IMUs,
+10.2,device10_IMU2,Right knee -> ankle,r,limb_r,tibia_r,True,tibia_r_imu_10_2,body total weight 1 split equally among included IMUs,
+10.1,device10_IMU1,Right ankle -> foot,r,foot_r,calcn_r,True,calcn_r_imu_10_1,body total weight 1 split equally among included IMUs,

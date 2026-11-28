@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "If you use this software, please cite the letter below."
+message: "If you use this software, please cite the paper below."
 title: "RSS: Rotation Source Separation"
 type: software
 authors:
@@ -19,7 +19,7 @@ license: MIT
 preferred-citation:
   type: article
   title: "RSS: Rotation Source Separation"
-  journal: "IEEE Signal Processing Letters"
+  journal: "IEEE Transactions on Instrumentation and Measurement"
   authors:
     - family-names: Navarathne
       given-names: Tharinda

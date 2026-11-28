@@ -7,27 +7,26 @@ situation of a body-worn or robot-mounted IMU whose axes do not line up with the
 RSS keeps the geometry of rotations in the model. The resultant rotation is a unit quaternion; expressing its vector
 part in the source and in the observer basis gives a *linear change of basis constrained to SO(3)*, parameterised by
 **three rotation parameters** instead of the nine free entries of a generic BSS mixing matrix. The recovery matrix is
-fitted with an objective built from a distinguishing property of the sources — in the letter, mutual uncorrelatedness
-(zero-lag cross-correlation). This repository contains the solver, the synthetic and robot-arm (Quanser QArm)
-validation, and a set of analysis tools — FFT / phase-portrait / classic gait features, Hilbert analysis, transfer entropy,
-rotating Poincaré sections and an interactive dashboard — used to inspect RSS outputs on human-motion recordings.
+fitted with an objective built from a distinguishing property of the sources — in the paper, mutual uncorrelatedness
+(zero-lag cross-correlation). This repository contains exactly what is needed to reproduce the results of the manuscript
+*RSS: Rotation Source Separation* (IEEE Transactions on Instrumentation and Measurement): the solver, the synthetic
+validation and BSS baselines, the robot-arm (Quanser QArm) validation with its data, the human-gait study pipeline and the
+paper-figure scripts.
 
 <p align="center"><img src="docs/images/Source_Observer.png" width="760" alt="Three rotation sources, the misaligned observer frame, and the signals they generate"></p>
 
 ## Contents
 
-| # | Component | Where | Entry point |
+| Paper | Component | Where | Entry point |
 | --- | --- | --- | --- |
-| 1 | **RSS algorithm** and supporting code (solver, quaternion model, losses, SSA preprocessing, real-data pipeline) | [`rss/`](rss) | `python -m rss {validate,run-config,process-imu}` |
-| 2 | **Simulation and validation**: synthetic suites, BSS baselines, correlation sensitivity, notebooks, paper tables and figures, **QArm practical validation** with data | [`rss/simulation.py`](rss/simulation.py), [`bss_baselines/`](bss_baselines), [`notebooks/`](notebooks), [`paper_figures/`](paper_figures), [`qarm_rss_experiments/`](qarm_rss_experiments), [`Sample_Data/QArm/`](Sample_Data) | notebooks; `python -m qarm_rss_experiments.reproduce_recommended_pipeline` |
-| 3 | **Classic analysis**: FFT, phase portrait, PDF/CDF, classic temporal gait features | [`HMA_Dashboard/plotting.py`](HMA_Dashboard/plotting.py), [`gait_analysis/classical_features.py`](gait_analysis), [`notebooks/paper_plots.ipynb`](notebooks) | dashboard workbench; `python -m gait_analysis` |
-| 4 | **Hilbert analysis**: analytic signal, instantaneous phase/frequency, completeness, segmentation, left/right pair test | [`hilbert_analysis/`](hilbert_analysis) | `python -m hilbert_analysis` |
-| 5 | **Transfer entropy** | [`limb_transfer_entropy/`](limb_transfer_entropy), [`HMA_Dashboard/te_matrix.py`](HMA_Dashboard), [`gait_analysis/te_estimator.py`](gait_analysis) | `python -m limb_transfer_entropy` |
-| 6 | **Poincaré map analysis** (rotating Poincaré section transform) | [`rotating_poincare/`](rotating_poincare) | `python -m rotating_poincare` |
-| 7 | **HMA Dashboard** | [`HMA_Dashboard/`](HMA_Dashboard) (+ the `gait_analysis` package it imports) | `python -m HMA_Dashboard` |
+| Sec. IV | **RSS algorithm** (solver, quaternion model, losses, SSA preprocessing, real-data pipeline) | [`rss/`](rss) | `python -m rss {validate,run-config,process-imu}` |
+| Sec. V, Figs. 2–3 | **Synthetic study** (200 cases) and the PCA / ICA / FastICA / SOBI baselines | [`notebooks/`](notebooks), [`bss_baselines/`](bss_baselines), [`scripts/run_formal_loss_comparison.py`](scripts) | `notebooks/rss_validation_specialized_losses.ipynb` |
+| Sec. V-C, Fig. 4 | **Correlation sensitivity** (800 cases, linear ρ grid) | [`scripts/run_linear_correlation_sweep.py`](scripts/run_linear_correlation_sweep.py) | `python scripts/run_linear_correlation_sweep.py [workers]` |
+| Sec. VI, Fig. 5 | **QArm practical validation** with the recordings | [`qarm_rss_experiments/`](qarm_rss_experiments), [`Sample_Data/QArm/`](Sample_Data) | `python -m qarm_rss_experiments.reproduce_recommended_pipeline` |
+| Sec. VII, Table I, Fig. 6 | **Human gait study** (IK raw / SSA / SSA + RSS vs. the WBDS template) | [`rss_gait_validation/`](rss_gait_validation) → [`_revision/`](rss_gait_validation_revision) → [`_final/`](rss_gait_validation_final) → [`_processed/`](rss_gait_validation_processed) | `bin/run_*.sh` in each folder, in that order |
+| Figs. 1–6 | **Paper figures** replotted from the saved results | [`RSS_Paper_Figure/figures/`](RSS_Paper_Figure/figures) | `make_figures.py`, `make_schematic_figures.py`, `make_gait_figure.py` |
 
-There is no stand-alone FFT / phase-portrait module: those analyses live in the dashboard's plotting code, in
-`rotating_poincare` (phase portraits) and in the notebooks. Each folder has its own README with the details.
+Each folder has its own README with the details.
 
 ## Installation
 
@@ -40,7 +39,10 @@ pip install -r requirements.txt
 
 PyTorch is the only heavy dependency; install the build that matches your hardware from <https://pytorch.org> first if
 you want a GPU (`compute_device` is `auto` / `cpu` / `cuda` / `cuda:<n>`).
-Tested with PyTorch 2.11, NumPy 2.4, pandas 2.3, SciPy 1.17, scikit-learn 1.8, Dash 3.4, Plotly 6.7.
+Tested with PyTorch 2.11, NumPy 2.4, pandas 2.3, SciPy 1.17, scikit-learn 1.8.
+
+The gait study (Section VII) additionally needs **OpenSim 4.6** with its Python bindings
+(`conda install -c opensim-org opensim=4.6`).
 
 Run every command from the repository root; the packages are imported from the working directory.
 
@@ -114,12 +116,12 @@ $$\begin{bmatrix}x_S\\y_S\\z_S\end{bmatrix}=A\begin{bmatrix}x_R\\y_R\\z_R\end{bm
 so $A$ is a direction-cosine matrix: its entries are source/observer axis dot products. RSS parameterises it with a rotation
 vector, $A(\boldsymbol\omega)=\exp([\boldsymbol\omega]_\times)$, $\boldsymbol\omega\in[-\pi,\pi]^3$ (Rodrigues' formula),
 so $A^\top A=I$ and $\det A=1$ by construction. For a candidate $A$ the source angles are recovered from the quaternion
-components $(w,x_S,y_S,z_S)$ and the optimiser minimises a separation objective. The letter uses mutually uncorrelated sources,
+components $(w,x_S,y_S,z_S)$ and the optimiser minimises a separation objective. The paper uses mutually uncorrelated sources,
 
 $$\mathcal L(A)=\tfrac13\bigl\|\operatorname{offdiag}(R_s(A))\bigr\|_F^2 ,$$
 
 with $R_s$ the correlation matrix of the three recovered source angles (the code's default: lagged cross-correlation with
-`lags=(0,)`). The implementation offers more than the letter describes:
+`lags=(0,)`). The implementation offers more than the paper describes:
 
 * **Optimisers** — Adam (default), momentum SGD, or particle swarm (`--rss-optimizer {adam,sgd,pso}`), with an exponential learning-rate schedule.
 * **Objectives** — lagged cross-correlation (multi-lag, SOBI-like); mutual information with GCMI, B-spline, KSG or soft-histogram estimators; torsional rotational action.
@@ -128,31 +130,61 @@ with $R_s$ the correlation matrix of the three recovered source angles (the code
 
 The solver code is `rss/solver.py` (fit, losses, optimisers) on top of `rss/model.py` (quaternion composition and basis change).
 
-## Validation and reproducing the paper
+## Reproducing the paper
 
 All synthetic scenarios are generated from fixed seeds, so the experiments are exactly repeatable.
 
-**Synthetic study** — four signal families (harmonic, filtered noise, chirp-modulated, piecewise transient), 50 cases each
+**Synthetic study (Section V, Figs. 2–3)** — four signal families (harmonic, filtered noise, chirp-modulated, piecewise transient), 50 cases each
 (200 total), three sources per case, 720–1080 samples at 100 Hz, three amplitude tiers (0.22–1.30 rad), pairwise |ρ| < 0.01.
-[`notebooks/rss_validation.ipynb`](notebooks/rss_validation.ipynb) runs it for RSS and for the PCA / JADE-ICA / FastICA / SOBI
-baselines in [`bss_baselines/`](bss_baselines); [`notebooks/rss_validation_specialized_losses.ipynb`](notebooks/rss_validation_specialized_losses.ipynb)
-adds the family-matched specialized losses. Set `QUICK_MODE = True` for a smoke run; the full study takes hours.
+[`notebooks/rss_validation_specialized_losses.ipynb`](notebooks/rss_validation_specialized_losses.ipynb) runs RSS and the
+PCA / JADE-ICA / FastICA / SOBI baselines in [`bss_baselines/`](bss_baselines) and writes
+`notebooks/artifacts/rss_validation_specialized_losses/` (about 4.9 GB, many hours of compute; not distributed).
+[`notebooks/rss_validation.ipynb`](notebooks/rss_validation.ipynb) is the plain zero-lag cross-correlation version of the same study.
+Set `QUICK_MODE = True` for a smoke run.
 
-**Correlation sensitivity** — the same study with the decorrelation constraint replaced by an exact equicorrelation ρ ∈ {0, 0.05, …, 0.95}
-(20 levels × 4 families × 10 replicates = 800 cases; `paper_figures/run_linear_correlation_sweep.py`, the grid of the letter's
-figure — the notebooks sweep a 10-level logarithmic grid instead): RSS depends on source independence, and its advantage over
+**Correlation sensitivity (Section V-C, Fig. 4)** — the same study with the decorrelation replaced by an exact equicorrelation
+ρ ∈ {0, 0.05, …, 0.95} (20 levels × 4 families × 10 replicates = 800 cases):
+
+```bash
+python scripts/run_linear_correlation_sweep.py 40      # resumable; writes outputs/correlation_sensitivity_linear/case_metrics/
+```
+
+The notebooks sweep a 10-level logarithmic grid instead. RSS depends on source independence, and its advantage over
 the baselines shrinks as ρ grows.
 
 <p align="center"><img src="docs/images/Correlation_Sensitivity.png" width="760" alt="NRMSE and ground-truth correlation of RSS and the baselines versus inter-source correlation"></p>
 
-**QArm practical validation** — a gripper/wrist-mounted IMU on a Quanser QArm following random multisine joint
+**QArm practical validation (Section VI, Fig. 5)** — a gripper-mounted IMU on a Quanser QArm following random multisine joint
 trajectories, with encoder ground truth (`Sample_Data/QArm`, 65 usable tests from two sessions). Reproduce the whole analysis in about two minutes:
 
 ```bash
-python -m qarm_rss_experiments.reproduce_recommended_pipeline
+python -m qarm_rss_experiments.reproduce_recommended_pipeline     # writes outputs/rss/QArm_Adam_NoSSA_Piecewise/
 ```
 
-**Paper tables** (letter, Table I; mean absolute correlation with the ground-truth sources):
+**Human gait study (Section VII, Table I, Fig. 6)** — four chained pipelines; each reads the previous ones read-only:
+
+```bash
+bash rss_gait_validation/bin/run_pilot.sh && bash rss_gait_validation/bin/run_full.sh   # inventory, split, events, IK raw (P1) and IK SSA (P2)
+bash rss_gait_validation_revision/bin/run_all.sh                                         # imported by the final stage
+bash rss_gait_validation_final/bin/run_all.sh                                            # figure helpers, joint definitions
+bash rss_gait_validation_processed/bin/run_all.sh                                        # IK SSA + RSS; Table I (participant P01)
+```
+
+The scripts default to `PY=/conda_stuff/envs/wearable_env/bin/python`; set `PY` to your interpreter. They need inputs that
+are **not distributed**: the in-house gait recordings (`Sample_Data/Inhouse_Gait_Dataset/`), the processed RSS mode files
+(`Sample_Data/Inhouse_Gait_Dataset_Processed/`, `limb_angle_mode.csv` from `python -m rss run-config` with axis-flip
+correction, see [`docs/adaptive_axis_flip_report.md`](docs/adaptive_axis_flip_report.md)), the public WBDS dataset
+(Fukuchi et al., 2018) and the Rajagopal model from the OpenSense gait dataset, both under `Sample_Data/Public_Datasets/`
+(paths in [`rss_gait_validation/code/rgv/paths.py`](rss_gait_validation/code/rgv/paths.py)).
+The per-recording inventories (`data_manifest.csv`, `split_manifest.csv`) are regenerated by the first stage.
+
+**Figures** — [`RSS_Paper_Figure/figures/`](RSS_Paper_Figure/figures) replots Figs. 1–6 from the saved results above
+(`make_schematic_figures.py`: Figs. 1 and 4; `make_figures.py`: Figs. 2, 3 and 5; `make_gait_figure.py`: Fig. 6 and Table I).
+Point the input paths in `RSS_Paper_Figure/figures/config.json` (and `RMD_FIGS` in `make_schematic_figures.py`) at your
+regenerated `notebooks/artifacts/…`, `outputs/…` folders before running them; the QArm per-joint metrics are read from git
+commit `2d12cbc`. Every input is listed with its SHA-256 in the `provenance_*.json` files.
+
+**Summary numbers** (mean absolute correlation with the ground-truth sources):
 
 | | n | RSS | PCA | ICA | FastICA | SOBI |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -165,110 +197,36 @@ python -m qarm_rss_experiments.reproduce_recommended_pipeline
 Four things to know when you use or quote these numbers:
 
 * The RSS entries of the four simulated families are the **family-matched specialized-loss** variant
-  (`rss_specialized`), not plain zero-lag cross-correlation. See [`paper_figures/README.md`](paper_figures/README.md).
+  (`rss_specialized`), not plain zero-lag cross-correlation.
 * The QArm entry is the **best 30 of 65 trials**, selected by RSS's own correlation with the encoder ground truth; over
   all 65 trials RSS reaches a mean |r| of **0.807** (0.942 on the 2026-09-09 session, 0.651 on the 2026-09-18 session). The baselines
   were scored on the same 30 windows. See [`qarm_rss_experiments/README.md`](qarm_rss_experiments/README.md).
 * The QArm recipe is Adam with SSA preprocessing off and the `piecewise_sparse_innovation` adaptive regularizer, not the
-  PSO + plain cross-correlation objective described in the letter's algorithm section.
+  PSO + plain cross-correlation objective described in the paper's algorithm section.
 * Only the 2026-09-18 QArm session used decorrelated joint trajectories. In the 2026-09-09 session — 29 of the 30 best trials — the
   measured joint angles are strongly correlated (median per-test maximum pairwise |ρ| 0.59, up to 0.94), so the "sources
   kept uncorrelated" condition does not hold for most of the QArm column. Details in the QArm README.
 
-[`paper_figures/`](paper_figures) regenerates the tables and figures from stored results. Tests:
-`python -m pytest tests` (see [Tests](#tests)).
+Tests: `python -m pytest tests` (see [Tests](#tests)).
 
 <p align="center"><img src="docs/images/RSS_Results.png" width="760" alt="RSS-recovered source angles and axes overlaid on the ground truth"></p>
-
-## Analysis tools for RSS outputs
-
-RSS writes one `limb_angle_mode.csv` per recording. Three modes per body segment are returned; their **signs are a free gauge**
-(the pipeline does not canonicalise them, so a substantial fraction of the signals come out inverted), and correctness is a property of
-a left/right *pair* — the same waveform half a stride apart — not of a single signal. The tools below work on those files.
-To try them without human data, generate synthetic outputs first:
-
-```bash
-python scripts/make_demo_outputs.py --output-root outputs/rss/Demo_Synthetic
-```
-
-### 3. Classic analysis — FFT, phase portrait, distributions, gait features
-
-The [dashboard](#7-hma-dashboard) workbench draws, for any recovered signal or a pair of signals: time series, **FFT**,
-PDF/CDF, **phase portrait** `[x(t), dx/dt]`, the Poincaré transform, the Hilbert analytic signal, instantaneous phase and
-frequency, joint PDF and transfer entropy. `rotating_poincare` writes phase portraits to disk, and
-`notebooks/paper_plots.ipynb` produces the PDF/CDF figures of the letter. Classic temporal gait features (step timing,
-bilateral symmetry) come from `gait_analysis/classical_features.py`; see [`gait_analysis/README.md`](gait_analysis/README.md)
-for the `python -m gait_analysis` workflow.
-
-### 4. Hilbert analysis
-
-```bash
-python -m hilbert_analysis --input-root outputs/rss/Demo_Synthetic            # dry run: reports only
-python -m hilbert_analysis --input-root outputs/rss/Demo_Synthetic --apply    # add segment/cycle columns, move incomplete recordings (backup first)
-```
-
-Analytic signal, envelope, instantaneous phase and frequency (`hilbert_analysis.analytic`), plus a batch pipeline that
-detects truncated recordings, tests every left/right pair for inversion with a half-stride-lag cross-correlation (reported by
-default; rewriting signs needs `--legacy-pair-flip`), and labels segments and gait cycles. Reports go to
-`outputs/hilbert_analysis/`. Details and the criteria that were tried and
-rejected: [`hilbert_analysis/README.md`](hilbert_analysis/README.md).
-
-### 5. Transfer entropy
-
-```bash
-python -m limb_transfer_entropy --input-root outputs/rss --output-root outputs/limb_transfer_entropy --bins 8
-```
-
-Discrete plug-in transfer entropy (bits) between the four mode-1 segment signals of each leg (pelvis→hip→knee→ankle→foot),
-written as matrices, edge tables and plots. The dashboard adds a full-body segment TE matrix. Note that the plug-in estimate
-is strongly biased upward when the joint state space is large against the sample count (see the caution in
-[`HMA_Dashboard/README.md`](HMA_Dashboard/README.md)). [`limb_transfer_entropy/README.md`](limb_transfer_entropy/README.md).
-
-### 6. Poincaré map analysis
-
-```bash
-python -m rotating_poincare --input outputs/rss/Demo_Synthetic/…/limb_angle_mode.csv \
-  --signal-cols left_hip_to_knee_mode_1 --output-dir outputs/rotating_poincare
-python -m rotating_poincare --demo
-```
-
-Sweeps a full circle of section lines through the phase portrait of a joint-angle signal and histograms the crossings
-radially, giving a stability/repeatability fingerprint (counts matrix, per-section statistics, heatmap, static and
-interactive 3-D surfaces). Descriptive, not a proof of periodicity. [`rotating_poincare/README.md`](rotating_poincare/README.md).
-
-### 7. HMA Dashboard
-
-```bash
-python -m HMA_Dashboard --results-dir outputs --port 8050
-```
-
-Interactive browser for RSS output folders: the signal workbench above, hierarchical subject/terrain/activity/trial selection,
-mode browsing and CSV export, reference-guided orientation checks with transactional sign-flip saving, faulty-signal reports,
-and a **Data & Runs** tab that uploads raw IMU CSVs and launches `python -m rss run-config`. The server has no authentication —
-keep it on `127.0.0.1`; `--read-only` hides the upload/run tab (flip saves and logs can still write). [`HMA_Dashboard/README.md`](HMA_Dashboard/README.md).
 
 ## Repository layout
 
 ```text
-rss/                    1  the RSS algorithm: solver, quaternion model, losses, SSA, simulation, evaluation,
-                           recorded-IMU pipeline (sensor layout, CSV input, exporters), CLI
-bss_baselines/          2  PCA, JADE-ICA, FastICA, SOBI baselines and the correlation-sensitivity sweep
-notebooks/              2  validation notebooks (zero-lag and specialized losses) and the paper-plot notebook
-paper_figures/          2  scripts and outputs for the letter's tables and figures
-qarm_rss_experiments/   2  QArm practical validation: analysis code, hardware runners, signal bank, reference results
-Sample_Data/            2  raw recordings: QArm/ is included; Human_Motion/ is where your own recordings go
-hilbert_analysis/       4  Hilbert-transform toolkit and the batch cleaner for RSS outputs
-limb_transfer_entropy/  5  within-limb transfer entropy of RSS outputs
-rotating_poincare/      6  rotating Poincaré section transform
-HMA_Dashboard/          7  Dash application for browsing and checking RSS outputs
-gait_analysis/          3,7 gait events, classic features, FPCA, transfer-entropy networks, reference registry (used by the dashboard)
-scripts/                   demo-output generator and the formal loss-comparison job
-tests/                     unit tests for everything above (tests/gait_analysis for the gait package)
-docs/                      figures from the letter, specialized-loss formulation, gait methodology, axis-flip report
-config.example.json        template for `python -m rss run-config`
+rss/                            the RSS algorithm: solver, quaternion model, losses, SSA, simulation, evaluation,
+                                recorded-IMU pipeline (sensor layout, CSV input, exporters), CLI
+bss_baselines/                  PCA, JADE-ICA, FastICA, SOBI baselines and the correlation-sensitivity study
+notebooks/                      validation notebooks (zero-lag and specialized losses)
+scripts/                        formal loss-comparison job and the linear correlation-sensitivity sweep (Fig. 4)
+qarm_rss_experiments/           QArm practical validation: analysis code, hardware runners, signal bank, reference results
+Sample_Data/                    raw recordings: only QArm/ is distributed
+rss_gait_validation*/           human gait study (four chained pipelines: code, configs, run scripts, frozen manifests)
+RSS_Paper_Figure/figures/       scripts that replot the paper's figures from the saved results
+tests/                          unit tests for rss, bss_baselines and the QArm tooling
+docs/                           README images, specialized-loss formulation, axis-flip report
+config.example.json             template for `python -m rss run-config`
 ```
-
-(The numbers refer to the components in the table at the top.)
 
 ## Tests
 
@@ -277,14 +235,13 @@ python -m pytest tests
 ```
 
 The suite covers the solver, simulation and notebook (an end-to-end quick-mode execution of `rss_validation.ipynb`), baselines, the
-correlation-sensitivity study, the QArm tooling, all analysis packages and the dashboard. The full run (346 tests: 340 pass, 6 skip) takes
-about a minute and a half on a multi-core CPU. The skipped tests need optional material that is not distributed (labelled gait samples, a real outputs tree). None needs hardware or the QUARC API.
+correlation-sensitivity study and the QArm tooling. None needs hardware or the QUARC API.
 
 ## Data and privacy
 
-Only the QArm recordings (no human participants) are distributed. No human-motion recordings are included; the dashboard
-and tools run on synthetic demo outputs or on your own data in the layout described in
-[`Sample_Data/README.md`](Sample_Data/README.md).
+Only the QArm recordings (no human participants) are distributed. No human-motion recordings are included; the gait
+study runs on your own data in the layout described in [`Sample_Data/README.md`](Sample_Data/README.md). The gait data were
+collected under Ethical Clearance ERC/FoE/2025/001 (Faculty of Engineering, University of Peradeniya).
 
 ## Known limitations
 
@@ -292,20 +249,20 @@ and tools run on synthetic demo outputs or on your own data in the layout descri
   sources become correlated (see the sensitivity study); the objective should be matched to the property that actually
   distinguishes the sources in your application — that is what the specialized losses and MI/action objectives are for.
 * **Sign and ordering are not identifiable.** Signs are whatever the optimiser converged to and modes keep the optimiser's
-  order unless `--rss-mode-order amplitude` is given; use pair tests or a reference to fix signs (`hilbert_analysis`, dashboard).
+  order unless `--rss-mode-order amplitude` is given; use pair tests or a reference to fix signs.
 * **Axes are in the sensor frame.** Recovered axes are expressed in the raw IMU frame; no anatomical calibration is applied.
 * **Geometry matters.** A rank-deficient rig (e.g. two parallel joints seen by one IMU) is not an identifiable three-source separation.
 * Mode 1 of an RSS segment is a latent motion proxy, not a validated anatomical joint angle.
 
 ## Citation
 
-If you use this code, please cite the letter (GitHub's "Cite this repository" button reads [`CITATION.cff`](CITATION.cff)):
+If you use this code, please cite the paper (GitHub's "Cite this repository" button reads [`CITATION.cff`](CITATION.cff)):
 
 ```bibtex
 @article{navarathne_rss,
   title   = {{RSS}: Rotation Source Separation},
   author  = {Navarathne, Tharinda and Adhikari, Sachintha and Meghapathirana, Nadeera and Godaliyadda, Roshan and Ekanayake, Parakrama},
-  journal = {IEEE Signal Processing Letters},
+  journal = {IEEE Transactions on Instrumentation and Measurement},
   year    = {TODO},
   note    = {TODO: volume, pages, DOI}
 }

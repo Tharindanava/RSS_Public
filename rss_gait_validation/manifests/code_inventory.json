@@ -1,0 +1,59 @@
+{
+  "rss_package_revision": {
+    "commit": "47833d0746c36029707f4fea6b194a248625f46c",
+    "branch": "validation_exp",
+    "rss_package_dirty": false
+  },
+  "software": {
+    "python": "3.11.15",
+    "numpy": "2.4.3",
+    "scipy": "1.17.1",
+    "pandas": "2.3.3",
+    "torch": "2.11.0+cu130",
+    "opensim": "version 4.6-2026-06-22-85aaf64, build date 18:15:35 Jun 22 2026"
+  },
+  "reused_without_modification": {
+    "rss.realdata_pipeline._integrate_gyro": "deg/s->rad/s, non-finite repair, componentwise cumulative integral",
+    "rss.ssa_preprocessing.apply_ssa_preprocessing": "per-channel SSA drift removal, L = 2 fs default",
+    "rss.model.integrated_body_angles_to_quaternions": "right-multiplied quaternion exponential integration (eq. 4)",
+    "rss.solver.fit_rss / RSSConfig": "RSS with zero-lag cross-correlation loss, Adam 200 epochs, lr 0.1->1e-5, SO(3)",
+    "rss.imu_input._normalize_imu_column_names": "header normalisation",
+    "opensim 4.6 IMUInverseKinematicsTool": "OpenSense IMU IK (vendored wheel RSS_GS/_deps/.../opensim_pkg)"
+  },
+  "written_for_this_protocol": {
+    "rgv.events": "shank-gyro heel-strike detector (existing gait_analysis segmentation is valley-to-valley on RSS proxies, no heel strikes)",
+    "rgv.register": "sensor register + audited nominal frames",
+    "rgv.rssfit / rgv.assign": "restart loop, adapter C_hat = P A C_nom, frozen assignment rules",
+    "rgv.opensense": "explicit-offset model builder (no IMUPlacer)"
+  },
+  "rss_settings": {
+    "implementation": "rss.solver.fit_rss (repository, process-imu defaults)",
+    "loss_type": "lagged_cross_correlation",
+    "lags": [
+      0
+    ],
+    "epochs": 200,
+    "optimizer": "adam",
+    "learning_rate": 0.1,
+    "learning_rate_end": 1e-05,
+    "matrix_parameterization": "so3",
+    "observer_signal_model": "integrated_body_rotation",
+    "n_restarts": 10,
+    "restart_seed": 42,
+    "restart_selection": "minimum best_loss (RSS objective only)",
+    "proper_tolerance": 1e-06
+  },
+  "ssa_settings": {
+    "implementation": "rss.ssa_preprocessing.apply_ssa_preprocessing (repository defaults)",
+    "window_length": null,
+    "reconstruction_components": null,
+    "drift_zero_crossing_limit": 2,
+    "drift_turning_point_limit": 2
+  },
+  "model_file": "/marc-projects/Wearables/repos/RSS/Sample_Data/Public_Datasets/OpenSense Gait Dataset/Subject01/model_Rajagopal2015_Generic.osim",
+  "model_sha256": "421ee6cd92327556f49bd13cd6829c8a4af848130ad3a33ea3644be7d120a358",
+  "inputs_not_on_disk": {
+    "S1 Scanned_20261124-0853.pdf": "not found anywhere on this machine; requirements taken from the protocol transcription",
+    "S2 Orbix_Sensor_Placement_UPDATED.pdf": "not found; protocol Appendix A reproduces its axis figure (used). Related: ../RMD/Documents/Orbix_Sensor_Placement_FINAL.pdf (mapping), ../RMD/Documents/Sensor_Mounting_Specification.md v0.3 (owner answers 2026-10-11)"
+  }
+}

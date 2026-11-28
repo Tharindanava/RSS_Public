@@ -1,0 +1,27 @@
+{
+  "amendment_note": "",
+  "frozen_at": "2026-11-24T10:30:51",
+  "hashes": {
+    "config_sha256": "b5af03aebde757fb907e1eba0832558751caa150e03dc17bda1a28b1fe4c5cc3",
+    "code_sha256": "a6532d8b432dbabb2950ac3e7a964c23037a8998eee0df48add984730fbe5c9c",
+    "split_manifest_sha256": "df6cc1e6015912d14cc565c240ab5d8b91642a03f896fb1807b0ffa516fad299",
+    "gait_events_sha256": "7c0835b66168da93abde3501ab8ec2c147f6f4ed620dced85d825f3801fc8a8b",
+    "sensor_inclusion_sha256": "8c84b4cc6aef090589ebb7a2ab4e74af5c9f60b17e4d0249899d29653b60b2fd",
+    "rss_matrices_sha256": "bc6f1fad1c6b26af489cead58e3dcf039a1b7b068f6788aca412e96e9f6917c0",
+    "reference_template_sha256": "7df8bda6525623f6831255f2ba9caa43ea36041b0170ef4e1d42233019622e21"
+  },
+  "git": {
+    "commit": "47833d0746c36029707f4fea6b194a248625f46c",
+    "branch": "validation_exp",
+    "rss_package_dirty": false
+  },
+  "software": {
+    "python": "3.11.15",
+    "numpy": "2.4.3",
+    "scipy": "1.17.1",
+    "pandas": "2.3.3",
+    "torch": "2.11.0+cu130",
+    "opensim": "version 4.6-2026-06-22-85aaf64, build date 18:15:35 Jun 22 2026"
+  },
+  "note": "frozen before any optical-template agreement was computed"
+}

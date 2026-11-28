@@ -1,18 +1,10 @@
-# Core: RSS solver, simulation, baselines, analysis tools
+# Core: RSS solver, simulation, baselines, gait pipeline
 numpy>=1.24,<3.0
 pandas>=2.0,<3.0
 scipy>=1.10,<2.0
 scikit-learn>=1.3,<2.0
 matplotlib>=3.7,<4.0
 torch>=2.2
-
-# gait_analysis (used by HMA_Dashboard): statistics, clustering, YAML configs
-statsmodels>=0.14
-PyYAML>=6.0
-
-# Dashboard and interactive 3-D Poincare surfaces
-dash>=2.18,<4.0
-plotly>=5.24,<7.0
 
 # Notebooks
 jupyter>=1.0,<2.0
@@ -23,6 +15,9 @@ ipywidgets>=8.0,<9.0
 pytest>=7.4
 nbformat>=5.9
 nbclient>=0.9
+
+# Gait study only (Section VII): OpenSim 4.6 Python bindings, not on PyPI:
+#   conda install -c opensim-org opensim=4.6
 
 # Optional, QArm hardware runner only (not on PyPI; ships with Quanser QUARC):
 #   quanser.hardware

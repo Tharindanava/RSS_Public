@@ -1,0 +1,116 @@
+{
+  "inputs": {
+    "/marc-projects/Wearables/repos/RMD/notebooks/artifacts/rss_validation_specialized_losses/bss_baselines/comparisons/formal_experiments/summary/per_case_metrics.csv": {
+      "sha256": "fc5380e0f100bf8a679dd1851b8558bd3459598c6da0b193f38cd149ef99a38b",
+      "bytes": 1735831,
+      "role": "simulation per-case metrics (paper Table I / boxplots)"
+    },
+    "/marc-projects/Wearables/repos/RMD/notebooks/artifacts/rss_validation_specialized_losses/rss_specialized/formal_experiments/cases/harmonic/formal_harmonic_24/source_comparison.csv": {
+      "sha256": "4cd05a6fa3530a7769ca4f39fead8d2f96297590fddb600b7bfa0c568167b220",
+      "bytes": 200935,
+      "role": "formal_harmonic_24: ground truth + RSS sources"
+    },
+    "/marc-projects/Wearables/repos/RMD/notebooks/artifacts/rss_validation_specialized_losses/rss_specialized/formal_experiments/cases/harmonic/formal_harmonic_24/observed_signals.csv": {
+      "sha256": "fb388f6c9ed20ac1198d00368b4b34a343935b58124a5d0812dd7ad3d759b21f",
+      "bytes": 71343,
+      "role": "formal_harmonic_24: observer angle channels"
+    },
+    "/marc-projects/Wearables/repos/RMD/notebooks/artifacts/rss_validation_specialized_losses/rss_specialized/formal_experiments/cases/harmonic/formal_harmonic_24/metrics.json": {
+      "sha256": "69dd2e1a6cfa48a9e57bb118ff90a76244993d932ff6657e79fdd4c9da5c56e5",
+      "bytes": 9668,
+      "role": "formal_harmonic_24: scenario + match metadata"
+    },
+    "/marc-projects/Wearables/repos/RMD/paper_figures/harmonic_formal_harmonic_24/figure_data.npz": {
+      "sha256": "9841bdcaa9fc0a7fd5ddfa4791442685a39562986db04dfb8d9cc937d85ab7ef",
+      "bytes": 88060,
+      "role": "data behind the original 01/02 raster panels"
+    },
+    "/marc-projects/Wearables/repos/RMD/paper_figures/correlation_sensitivity_linear/all_case_nrmse.csv": {
+      "sha256": "17ff5f903ff3fb17a57c6d35ace285f32c64d2ff13f91e0bd212dd0592ec6125",
+      "bytes": 425093,
+      "role": "linear-grid sensitivity sweep: per-case NRMSE"
+    },
+    "/marc-projects/Wearables/repos/RMD/paper_figures/correlation_sensitivity_linear/all_case_metrics.csv": {
+      "sha256": "574a145d2518df3e6e84e56323c3bb86223a7c6ec1a4c15be5211918ac635253",
+      "bytes": 274153,
+      "role": "linear-grid sensitivity sweep: per-case |r|"
+    },
+    "/marc-projects/Wearables/repos/RMD/paper_figures/correlation_sensitivity_linear/nrmse_sensitivity_family_average_table.csv": {
+      "sha256": "d0bef7b97abfbd40c360c1191ecfd41a13950bb5012e7574934388c464f110b9",
+      "bytes": 726,
+      "role": "saved plotted NRMSE table"
+    },
+    "/marc-projects/Wearables/repos/RMD/paper_figures/correlation_sensitivity_linear/correlation_sensitivity_family_average_table.csv": {
+      "sha256": "00fadb846f5f7cb89431e80482675a988b35c921f956c86cb09d50f7a95f42bd",
+      "bytes": 727,
+      "role": "saved plotted |r| table"
+    }
+  },
+  "panels": {
+    "fig_source_observer": {
+      "inputs": [
+        "/marc-projects/Wearables/repos/RMD/notebooks/artifacts/rss_validation_specialized_losses/rss_specialized/formal_experiments/cases/harmonic/formal_harmonic_24/source_comparison.csv",
+        "/marc-projects/Wearables/repos/RMD/notebooks/artifacts/rss_validation_specialized_losses/rss_specialized/formal_experiments/cases/harmonic/formal_harmonic_24/observed_signals.csv"
+      ],
+      "case": "formal_harmonic_24",
+      "frames": 1080,
+      "window_s": [
+        0,
+        6.0
+      ],
+      "seed": 20023,
+      "check": "signals identical to RMD/paper_figures/harmonic_formal_harmonic_24/figure_data.npz",
+      "geometry": "schematic redrawn from the coordinates of Source_Observer.svg (no data)"
+    },
+    "fig_correlation_sensitivity": {
+      "inputs": [
+        "/marc-projects/Wearables/repos/RMD/paper_figures/correlation_sensitivity_linear/all_case_nrmse.csv",
+        "/marc-projects/Wearables/repos/RMD/paper_figures/correlation_sensitivity_linear/all_case_metrics.csv"
+      ],
+      "aggregation": "mean per (family, rho), then equal-weight mean over the 4 families; checked against the saved *_family_average_table.csv (3 dp)",
+      "note": "linear-grid NRMSE = mean RMSE / mean source range (approximation documented in RMD/paper_figures/make_nrmse_sensitivity_figures.py)",
+      "counts": {
+        "nrmse/rss_specialized": {
+          "cases": 800,
+          "rho_levels": 20
+        },
+        "nrmse/sobi": {
+          "cases": 800,
+          "rho_levels": 20
+        },
+        "nrmse/pca": {
+          "cases": 800,
+          "rho_levels": 20
+        },
+        "nrmse/jade_ica": {
+          "cases": 800,
+          "rho_levels": 20
+        },
+        "nrmse/fastica": {
+          "cases": 800,
+          "rho_levels": 20
+        },
+        "mean_abs_source_correlation/rss_specialized": {
+          "cases": 800,
+          "rho_levels": 20
+        },
+        "mean_abs_source_correlation/sobi": {
+          "cases": 800,
+          "rho_levels": 20
+        },
+        "mean_abs_source_correlation/pca": {
+          "cases": 800,
+          "rho_levels": 20
+        },
+        "mean_abs_source_correlation/jade_ica": {
+          "cases": 800,
+          "rho_levels": 20
+        },
+        "mean_abs_source_correlation/fastica": {
+          "cases": 800,
+          "rho_levels": 20
+        }
+      }
+    }
+  }
+}
