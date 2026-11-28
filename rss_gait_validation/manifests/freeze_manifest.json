@@ -4,7 +4,7 @@
   "hashes": {
     "config_sha256": "9cd0045f85086037619d8fc000655d861f6a449a02fcce8f32ea97fd2ae290f1",
     "code_sha256": "5255ad728d53649b9dfac435570b4c6e8ecb2a103da458f3b93a0add08841382",
-    "split_manifest_sha256": "df6cc1e6015912d14cc565c240ab5d8b91642a03f896fb1807b0ffa516fad299",
+    "split_manifest_sha256": "32f975a64c44a20cd27c270ed5c4bea7c0b28296d42b80b90204ef9643119e54",
     "gait_events_sha256": "7c0835b66168da93abde3501ab8ec2c147f6f4ed620dced85d825f3801fc8a8b",
     "sensor_inclusion_sha256": "8c84b4cc6aef090589ebb7a2ab4e74af5c9f60b17e4d0249899d29653b60b2fd",
     "rss_matrices_sha256": "bc6f1fad1c6b26af489cead58e3dcf039a1b7b068f6788aca412e96e9f6917c0",
@@ -24,5 +24,6 @@
     "opensim": "version 4.6-2026-06-22-85aaf64, build date 18:15:35 Jun 22 2026"
   },
   "note": "frozen before any optical-template agreement was computed",
-  "amendment_2_note": "Amendment 2 (2026-11-28, repository release): participant names replaced by pseudonymous IDs. scope.participants in frozen_config.json is now [P01, P02]; inventory.in_scope compares Bout.pid; io_inhouse reads the folder-name -> ID map from the non-distributed DATA_ROOT/participants.json. Bout selection verified identical (45 in-scope bouts); only config_sha256 and code_sha256 change. Previous values: config b5af03aebde757fb907e1eba0832558751caa150e03dc17bda1a28b1fe4c5cc3, code 1ef80d08c760cbdda7c1f3f3ffd46dd44e44dae7fb4809c74a97a78a99092509."
+  "amendment_2_note": "Amendment 2 (2026-11-28, repository release): participant names replaced by pseudonymous IDs. scope.participants in frozen_config.json is now [P01, P02]; inventory.in_scope compares Bout.pid; io_inhouse reads the folder-name -> ID map from the non-distributed DATA_ROOT/participants.json. Bout selection verified identical (45 in-scope bouts); only config_sha256 and code_sha256 change. Previous values: config b5af03aebde757fb907e1eba0832558751caa150e03dc17bda1a28b1fe4c5cc3, code 1ef80d08c760cbdda7c1f3f3ffd46dd44e44dae7fb4809c74a97a78a99092509.",
+  "amendment_3_note": "2026-11-28: participant folders renamed to P01/P02 for the data release; manifests that store those paths were rewritten with names replaced by IDs only (verified: same 45 bouts, identical processed-file matching). Updated: split_manifest_sha256 (was df6cc1e6015912d14cc565c240ab5d8b91642a03f896fb1807b0ffa516fad299)."
 }

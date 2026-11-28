@@ -6,11 +6,12 @@
     "revision_code_sha256": "6d40b6c01056bec4cc9d42f2e257c15ce4685077df02bf3e25810158aa7858e2",
     "functional_matrices_sha256": "8aad2ee502fc05e83aadd76ab77b7981bb7e8a1d4ea1499929a4914cb8413b64",
     "restart_reanalysis_sha256": "f6e23eb0944394478a3c55dd6e687cef71d6e0007c55bc9509c01da6964d188b",
-    "original_freeze_manifest_sha256": "cba7165021cb344fe26b120b0421c742ec4edd330f8911f4f6f2bb5e9baf6d40",
+    "original_freeze_manifest_sha256": "8c0d98cc7a84ab049a737591246bff8f4b55c1961f04f53919fd4328485017c5",
     "original_rss_matrices_sha256": "bc6f1fad1c6b26af489cead58e3dcf039a1b7b068f6788aca412e96e9f6917c0",
-    "original_split_sha256": "df6cc1e6015912d14cc565c240ab5d8b91642a03f896fb1807b0ffa516fad299",
+    "original_split_sha256": "32f975a64c44a20cd27c270ed5c4bea7c0b28296d42b80b90204ef9643119e54",
     "original_events_sha256": "7c0835b66168da93abde3501ab8ec2c147f6f4ed620dced85d825f3801fc8a8b",
     "reference_template_sha256": "7df8bda6525623f6831255f2ba9caa43ea36041b0170ef4e1d42233019622e21"
   },
-  "amendment_note": "2026-11-28: original_freeze_manifest_sha256 updated (was b2770b1e2a691244ce950d27575ad86f607d039872e2d30e9444ab8e08242872) after Amendment 2 of ../rss_gait_validation (participant pseudonymisation; no change to splits, events, matrices or template)."
+  "amendment_note": "2026-11-28: original_freeze_manifest_sha256 updated (was b2770b1e2a691244ce950d27575ad86f607d039872e2d30e9444ab8e08242872) after Amendment 2 of ../rss_gait_validation (participant pseudonymisation; no change to splits, events, matrices or template).",
+  "amendment_3_note": "2026-11-28: participant folders renamed to P01/P02 for the data release; manifests that store those paths were rewritten with names replaced by IDs only (verified: same 45 bouts, identical processed-file matching). Updated: original_split_sha256 (was df6cc1e6015912d14cc565c240ab5d8b91642a03f896fb1807b0ffa516fad299); original_freeze_manifest_sha256 (was cba7165021cb344fe26b120b0421c742ec4edd330f8911f4f6f2bb5e9baf6d40)."
 }

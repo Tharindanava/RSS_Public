@@ -1,6 +1,7 @@
 # Sample_Data
 
-Raw input recordings. Only the QArm practical-validation set is distributed:
+Raw input recordings. Two sets are distributed: the QArm practical-validation set, and the gait recordings of the paper's gait study
+(see [Gait recordings](#gait-recordings)). The QArm set:
 
 ```text
 Sample_Data/QArm/
@@ -22,11 +23,21 @@ the QArm analysis uses the gyroscope of the wrist node in **deg/s**).
 
 `python -m rss run-config` reads human-motion recordings as wide-format logs with `device<k>_IMU<j>_{AX..GZ}` columns (the
 segment ↔ sensor mapping is `SEGMENT_SENSOR_MAPPING` in `rss/sensor_layout.py`) and mirrors the input folder hierarchy under
-the output root. No human recordings are distributed with this repository.
+the output root.
 
-The gait study of the paper (`rss_gait_validation*/`) expects, locally and git-ignored:
+## Gait recordings
 
-* `Inhouse_Gait_Dataset/<participant>/<terrain>/<condition>/<trial>/combined_log_wide_*_Phase_*.csv` — the raw in-house recordings;
-* `Inhouse_Gait_Dataset_Processed/` — the processed RSS mode files (`limb_angle_mode.csv`) for the same recordings;
-* `Public_Datasets/` — the WBDS overground-walking dataset (Fukuchi et al., 2018) and the OpenSense gait dataset
-  (for `model_Rajagopal2015_Generic.osim`); exact paths in `rss_gait_validation/code/rgv/paths.py`.
+The gait study of the paper (`rss_gait_validation*/`) reads:
+
+* `Inhouse_Gait_Dataset/<P01|P02>/Flat Terrain/0,0_Walking/<recording>/combined_log_wide_<ts>_Phase_<NN>.csv` — **included**.
+  Raw recordings of the synchronized multi-IMU platform (BMI120, 100 Hz, gyroscope in deg/s, `Timestamp` is a sample
+  counter), one file per straight walking pass (45 bouts). Recording folder names carry the Unix start time, date, trial
+  number and experimenter annotations; bouts annotated with a sensor fault are excluded by the pipeline.
+* `Inhouse_Gait_Dataset_Processed/` — **included** for the same condition: `limb_angle_mode.csv` (three flip-corrected RSS
+  modes per segment) per phase, plus `manifest.csv` and a README.
+* `Public_Datasets/` — **download separately**: the WBDS overground-walking dataset (Fukuchi et al., 2018) and the
+  OpenSense gait dataset (for `model_Rajagopal2015_Generic.osim`); exact paths in `rss_gait_validation/code/rgv/paths.py`.
+
+Participants are pseudonymised (P01, P02). The data were collected under Ethical Clearance ERC/FoE/2025/001 (Faculty of
+Engineering, University of Peradeniya) with informed consent; recordings of other terrains and footwear conditions are not
+distributed.
